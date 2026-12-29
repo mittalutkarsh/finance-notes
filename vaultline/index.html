@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vaultline | AI Cloud Infrastructure: Why Funding Architecture Now Governs the Equity Cycle</title>
+<style>
+:root{
+  --bg:#faf9f5; --paper:#ffffff; --ink:#1a262b; --muted:#52656b; --border:#d7e0dc;
+  --teal:#1b6e60; --teal-bg:#edf6f3; --red:#b33d35; --red-bg:#fdf3f2;
+  --amber:#9e6215; --amber-bg:#fdf5e6; --blue:#245473; --blue-bg:#eef5fa;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --serif:Georgia,"Iowan Old Style","Palatino Linotype",serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+}
+*{box-sizing:border-box}
+[id]{scroll-margin-top:76px}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:16.5px/1.64 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-underline-offset:3px}
+a:hover{color:#114a40}
+.topnav{position:sticky;top:0;z-index:20;background:rgba(250,249,245,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--border);padding:11px 22px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.topnav .brand{font-weight:800;letter-spacing:.04em;font-size:14px;text-transform:uppercase;color:var(--ink)}
+.topnav .links{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:14px;font-weight:600}
+.topnav .links a{text-decoration:none;color:var(--muted);padding:4px 8px;border-radius:6px}
+.topnav .links a.active{background:var(--teal-bg);color:var(--teal)}
+.topnav .links a:hover{color:var(--ink);background:#eef2f0}
+main{max-width:900px;margin:0 auto;padding:34px 24px 68px}
+header.masthead{border-bottom:2px solid var(--ink);padding-bottom:20px;margin-bottom:24px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+h1{font-family:var(--serif);font-size:clamp(30px,4.5vw,44px);line-height:1.14;letter-spacing:-.02em;margin:10px 0 12px}
+.lead{font-size:19px;line-height:1.52;color:#2b3d44;margin:0 0 14px}
+.meta-line{font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.fresh-box{margin:16px 0 22px;padding:12px 16px;border-radius:8px;border:1px solid var(--border);font-size:14px;line-height:1.5}
+.fresh-box.ok{background:var(--teal-bg);border-color:#9cc9be;color:#124a40}
+.fresh-box.info{background:var(--blue-bg);border-color:#b2cee0;color:#1c4057}
+.fresh-box.warn{background:var(--amber-bg);border-color:#e2c086;color:#6e430b}
+.fresh-box.sim{background:#fff8dc;border-color:#d6b249;color:#5c4505}
+.takeaway{border-left:4px solid var(--teal);background:var(--paper);padding:16px 20px;border-radius:0 8px 8px 0;margin:20px 0 26px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.toc{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:14px;font-weight:600;margin:14px 0 26px;padding:10px 14px;background:var(--paper);border:1px solid var(--border);border-radius:8px}
+h2{font-family:var(--serif);font-size:26px;line-height:1.22;margin:40px 0 12px;letter-spacing:-.01em;border-bottom:1px solid var(--border);padding-bottom:6px}
+h3{font-size:17.5px;margin:22px 0 8px;color:var(--ink)}
+p{margin:10px 0 15px}
+figure{margin:20px 0;background:var(--paper);border:1px solid var(--border);border-radius:10px;padding:18px;overflow:hidden}
+figure svg{width:100%;height:auto;display:block}
+figcaption{margin-top:10px;font-size:13.5px;color:var(--muted);line-height:1.45}
+.cite{font-size:11.5px;font-weight:700;text-decoration:none;margin-left:1px}
+.stance-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:16px;margin:18px 0 26px}
+.stance-card{background:var(--paper);border:1px solid var(--border);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.stance-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.stance-head h3{margin:0;font-size:18px}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid transparent}
+.badge.long{background:var(--teal-bg);color:var(--teal);border-color:#9cc9be}
+.badge.short{background:var(--red-bg);color:var(--red);border-color:#dfb0ac}
+.badge.neutral{background:var(--blue-bg);color:var(--blue);border-color:#b2cee0}
+.badge.prov{background:var(--amber-bg);color:var(--amber);border-color:#e2c086}
+.badge.gate{background:#f1f4f3;color:var(--muted);border-color:var(--border)}
+.kv-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13.5px;background:#f7f9f8;padding:10px 12px;border-radius:6px}
+.short-box{background:var(--red-bg);border:1px solid #e6bab6;border-radius:6px;padding:10px 12px;font-size:13.5px}
+.table-wrap{overflow-x:auto;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:#f2f5f4;color:#394d54;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.scen-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:14px;margin:16px 0}
+.scen{background:var(--paper);border:1px solid var(--border);border-top:4px solid var(--teal);border-radius:8px;padding:15px 16px}
+.scen.base{border-top-color:var(--blue)}
+.scen.bear{border-top-color:var(--amber)}
+.scen.tail{border-top-color:var(--red)}
+.scen .scen-title{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:15.5px;margin-bottom:8px}
+.scen p{font-size:14px;margin:6px 0}
+.trigger-banner{background:#1a262b;color:#f3f7f6;border-radius:8px;padding:13px 16px;font-size:14px;margin:14px 0}
+.trigger-banner strong{color:#f3d285}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.box{background:var(--paper);border:1px solid var(--border);border-radius:8px;padding:15px 17px}
+.box ul{margin:8px 0 0;padding-left:18px;font-size:14.5px}
+.box li{margin-bottom:6px}
+.controls label{display:block;font-size:14.5px;margin-top:12px;font-weight:600}
+.controls input[type=range]{width:100%;accent-color:var(--teal)}
+.controls output{float:right;font-weight:700;color:var(--teal)}
+.big{font-size:28px;font-weight:800;line-height:1.15;letter-spacing:-.02em}
+.big.pos{color:var(--teal)} .big.neg{color:var(--red)}
+.math{font-family:var(--mono);font-size:12.5px;background:#f2f5f4;padding:10px 12px;border-radius:6px;margin-top:12px}
+footer.edition-foot{margin-top:44px;border-top:1px solid var(--border);padding-top:16px;font-size:13.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:740px){
+  main{padding:22px 15px 48px}
+  .stance-grid,.scen-grid,.two-col,.kv-row{grid-template-columns:1fr}
+  figure{padding:12px}
+}
+@media print{
+  body{background:#fff;font-size:13px}
+  .topnav,.toc{display:none !important}
+  main{max-width:100%;padding:0}
+  figure,.stance-card,.scen,.box,.takeaway,.fresh-box{break-inside:avoid;page-break-inside:avoid;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<header class="topnav" role="banner">
+  <div class="brand">Vaultline Investment Research</div>
+  <nav class="links" aria-label="Primary navigation">
+    <a href="./" class="active">Research Edition</a>
+    
+    <a href="./references.html">References</a>
+  </nav>
+</header>
+
+<main role="main">
+  <header class="masthead">
+    <div class="eyebrow">Vaultline Research Edition · AI Infrastructure &amp; Capital Markets</div>
+    <h1>AI Cloud Infrastructure: Why Funding Architecture Now Governs the Equity Cycle</h1>
+    <p class="lead">Comparing CoreWeave (CRWV) and Nebius Group (NBIS) strictly from primary U.S. SEC filings shows that headline AI compute demand is only half the story: capital intensity, prepayment quality, scheduled debt maturities, and dilution gates determine whether growth compounds per-share value.</p>
+    <div class="meta-line">
+      <span>Edition date: Dec 29, 2026</span>
+      <span>·</span>
+      <span>Primary filings through: Dec 14, 2026</span>
+      <span>·</span>
+      <span>Research only — no trade execution</span>
+    </div>
+  </header>
+
+  <div class="fresh-box info" role="note">
+    <strong>PUBLIC RESEARCH EDITION · BOUNDED HISTORICAL DISCLOSURES:</strong> Issuer financial statements reflect public U.S. SEC filings for periods ended September 30, 2026, updated with Form 8-K financing disclosures through December 14, 2026. Third-party equity closing prices are withheld from this public edition pending commercial redistribution rights; scenario simulations use an explicitly labeled Illustrative Base Index = 100 and are NOT market quotes or forecasts.
+  </div>
+
+  <div class="takeaway"><strong>Investment Bottom Line:</strong> CoreWeave, Inc. (CRWV): Provisional (direction unestablished) / Wait · Nebius Group N.V. (NBIS): Provisional (direction unestablished) / Wait. Neither covered issuer yet clears every dilution and valuation gate required for an actionable directional commitment. Research direction, action timing, and investor-specific portfolio criteria are separated below so a price move is never mistaken for margin of safety.</div>
+
+  <nav class="toc" aria-label="Article sections">
+    <a href="#stances">1. Stances</a>
+    <a href="#paradox">2. Paradox &amp; Transmission</a>
+    <a href="#market">3. Filing Scale</a>
+    <a href="#cash">4. Cash &amp; Capex</a>
+    <a href="#financing">5. Financing</a>
+    <a href="#scenarios">6. Scenarios</a>
+    <a href="#simulation">6B. Monte Carlo</a>
+    <a href="#instruments">6C. Instruments</a>
+    <a href="#signals">6D. Signals</a>
+    <a href="#economics">7. Unit Economics</a>
+    <a href="#risks">8. Risks</a>
+  </nav>
+
+  <section id="stances">
+    <h2>1. Investment Stances &amp; Action Gates</h2>
+    <p>Every research position separates three distinct questions: <strong>what the fundamental direction is</strong> (Long, Short, Neutral, or Provisional), <strong>what action timing is justified</strong> (Buy, Add, Hold, Reduce, Sell, or Wait), and <strong>whether investor-specific portfolio gates are satisfied</strong>. Nothing is upgraded to an actionable signal while dilution or valuation inputs remain unverified.</p>
+    <div class="stance-grid">
+        <article class="stance-card">
+          <div class="stance-head">
+            <h3>CoreWeave, Inc. (CRWV) <sup><a class="cite" href="./references.html#ref-1" aria-label="Reference 1">[1]</a></sup></h3>
+            <div class="badges">
+              <span class="badge prov">Direction: Provisional (direction unestablished)</span>
+              <span class="badge prov">Action: Wait</span>
+              <span class="badge gate">Public Valuation Gate: Valuation &amp; dilution gates open (public edition — no personal portfolio criteria)</span>
+            </div>
+          </div>
+          <p style="margin:0;font-size:14.5px">Direction remains provisional and action is Wait because certified diluted share count; bear 2027 revenue (USD m), bear EV multiple, base 2027 revenue (USD m). A recent price drop or rally does not establish margin of safety without verified diluted shares and cash-flow-backed valuation multiples.</p>
+          <div class="kv-row">
+            <div><strong>Market Quote:</strong> Withheld in public edition (redistribution rights)</div>
+            <div><strong>Valuation Range:</strong> Unestablished (blocked)</div>
+            <div><strong>Entry Condition:</strong> Blocked until certified diluted share count is verified from primary filings.</div>
+            <div><strong>Decision-Critical Missing Input:</strong> certified diluted share count</div>
+          </div>
+          <div style="font-size:13.5px;color:var(--muted)">
+            <div><strong>Key Catalysts:</strong> 2027-09-30: DDTL 4.5 draw period ends (restricted to customer-contract capex); 2027: 2027 scheduled debt principal 10,974</div>
+            <div style="margin-top:4px"><strong>Invalidation Signals:</strong> Refinancing of 2027 principal (10,974) not evidenced before maturities; Committed-contract share falls materially below 98% in next periodic report</div>
+          </div>
+          
+        </article>
+        <article class="stance-card">
+          <div class="stance-head">
+            <h3>Nebius Group N.V. (NBIS) <sup><a class="cite" href="./references.html#ref-5" aria-label="Reference 5">[5]</a></sup></h3>
+            <div class="badges">
+              <span class="badge prov">Direction: Provisional (direction unestablished)</span>
+              <span class="badge prov">Action: Wait</span>
+              <span class="badge gate">Public Valuation Gate: Valuation &amp; dilution gates open (public edition — no personal portfolio criteria)</span>
+            </div>
+          </div>
+          <p style="margin:0;font-size:14.5px">Direction remains provisional and action is Wait because certified diluted share count; bear EV multiple, base EV multiple, bull EV multiple. A recent price drop or rally does not establish margin of safety without verified diluted shares and cash-flow-backed valuation multiples.</p>
+          <div class="kv-row">
+            <div><strong>Market Quote:</strong> Withheld in public edition (redistribution rights)</div>
+            <div><strong>Valuation Range:</strong> Unestablished (blocked)</div>
+            <div><strong>Entry Condition:</strong> Blocked until certified diluted share count is verified from primary filings.</div>
+            <div><strong>Decision-Critical Missing Input:</strong> certified diluted share count</div>
+          </div>
+          <div style="font-size:13.5px;color:var(--muted)">
+            <div><strong>Key Catalysts:</strong> 2027: Expected customer prepayments 17,000-20,000 (guidance); 2027: Investment-grade contract asset-backed financing (amount not certified)</div>
+            <div style="margin-top:4px"><strong>Invalidation Signals:</strong> Prepayments + ABS cover less than 75% of 2027 capex (residual funding above 11,250); 2027 revenue guidance 12,000-13,000 withdrawn or cut</div>
+          </div>
+          
+        </article></div>
+  </section>
+
+  <section id="paradox">
+    <h2>2. The Paradox &amp; Master Causal Map</h2>
+    <p>Headline growth in AI compute makes infrastructure builders look interchangeable on the surface. Beneath the surface, macro credit conditions, capital spending intensity, and company-specific financing structures determine whether revenue growth compounds per-share value or transfers value to lenders and new equity buyers. The master map below connects all four layers in one view. <sup><a class="cite" href="./references.html#ref-7" aria-label="Reference 7">[7]</a></sup></p>
+    <figure>
+      <svg viewBox="0 0 820 355" role="img" aria-label="Master causal flowchart connecting macro regime, industry capex, issuer financing, and investment stance" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#4b5d67"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="355" rx="8" fill="#ffffff"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" fill="#1a262b">
+    <!-- Layer 1: Three Forces -->
+    <rect x="18" y="16" width="248" height="72" rx="8" fill="#eef4f8" stroke="#5b84a1" stroke-width="1.5"/>
+    <text x="32" y="37" font-size="11" font-weight="700" fill="#2c536e" letter-spacing="0.6">1. MACRO &amp; CREDIT REGIME</text>
+    <text x="32" y="56" font-size="12.5" font-weight="600">Equities: tracked · Semis: tracked</text>
+    <text x="32" y="74" font-size="12" fill="#4b5d67">Rates: tracked · Credit: tracked</text>
+
+    <rect x="286" y="16" width="248" height="72" rx="8" fill="#fdf4e6" stroke="#c8892b" stroke-width="1.5"/>
+    <text x="300" y="37" font-size="11" font-weight="700" fill="#8b5a14" letter-spacing="0.6">2. AI CAPEX SUPER-CYCLE</text>
+    <text x="300" y="56" font-size="12.5" font-weight="600">9M Capex $38.99B (3.8x rev)</text>
+    <text x="300" y="74" font-size="12" fill="#4b5d67">vs $10.28B combined 9M revenue</text>
+
+    <rect x="554" y="16" width="248" height="72" rx="8" fill="#edf6f3" stroke="#1b6e60" stroke-width="1.5"/>
+    <text x="568" y="37" font-size="11" font-weight="700" fill="#145449" letter-spacing="0.6">3. HARDWARE ECONOMICS</text>
+    <text x="568" y="56" font-size="12.5" font-weight="600">Upfront GPU Outlay vs Useful Life</text>
+    <text x="568" y="74" font-size="12" fill="#4b5d67">Utilization × rate must beat debt + obsolescence</text>
+
+    <!-- Arrows Layer 1 -> Layer 2 -->
+    <line x1="142" y1="88" x2="360" y2="118" stroke="#4b5d67" stroke-width="1.5" marker-end="url(#arr)"/>
+    <line x1="410" y1="88" x2="410" y2="118" stroke="#4b5d67" stroke-width="1.5" marker-end="url(#arr)"/>
+    <line x1="678" y1="88" x2="460" y2="118" stroke="#4b5d67" stroke-width="1.5" marker-end="url(#arr)"/>
+
+    <!-- Layer 2: Core Bottleneck -->
+    <rect x="48" y="122" width="724" height="54" rx="8" fill="#1a262b"/>
+    <text x="410" y="145" text-anchor="middle" font-size="12" font-weight="700" fill="#f3d285" letter-spacing="0.5">TRANSMISSION FILTER: WHO FUNDS THE BUILD-OUT WITHOUT DILUTING OWNERS?</text>
+    <text x="410" y="164" text-anchor="middle" font-size="12" fill="#e2ece9">Cash flow is negative today; refinancing access, customer advances &amp; share count govern equity returns</text>
+
+    <!-- Arrows Layer 2 -> Layer 3 -->
+    <line x1="310" y1="176" x2="215" y2="206" stroke="#4b5d67" stroke-width="1.5" marker-end="url(#arr)"/>
+    <line x1="510" y1="176" x2="605" y2="206" stroke="#4b5d67" stroke-width="1.5" marker-end="url(#arr)"/>
+
+    <!-- Layer 3: Issuer Comparison -->
+    <rect x="38" y="210" width="354" height="68" rx="8" fill="#f8f9fa" stroke="#1b6e60" stroke-width="1.5"/>
+    <text x="54" y="231" font-size="12" font-weight="700" fill="#145449">CRWV — CoreWeave, Inc.</text>
+    <text x="54" y="250" font-size="12.5" font-weight="600">PF liq $12.80B vs 2027 debt</text>
+    <text x="54" y="268" font-size="11.5" fill="#4b5d67">Provisional · Wait (n/a)</text>
+
+    <rect x="428" y="210" width="354" height="68" rx="8" fill="#f8f9fa" stroke="#b33d35" stroke-width="1.5"/>
+    <text x="444" y="231" font-size="12" font-weight="700" fill="#8f2c26">NBIS — Nebius Group N.V.</text>
+    <text x="444" y="250" font-size="12.5" font-weight="600">2027 residual $8.50B mid</text>
+    <text x="444" y="268" font-size="11.5" fill="#4b5d67">Provisional · Wait (n/a)</text>
+
+    <!-- Arrows Layer 3 -> Layer 4 -->
+    <line x1="215" y1="278" x2="365" y2="300" stroke="#4b5d67" stroke-width="1.5" marker-end="url(#arr)"/>
+    <line x1="605" y1="278" x2="455" y2="300" stroke="#4b5d67" stroke-width="1.5" marker-end="url(#arr)"/>
+
+    <!-- Layer 4: Decision Output -->
+    <rect x="88" y="303" width="644" height="38" rx="6" fill="#edf6f3" stroke="#1b6e60" stroke-width="1.5"/>
+    <text x="410" y="326" text-anchor="middle" font-size="12.5" font-weight="700" fill="#145449">CURRENT STANCE GATE: All stances provisional — verify diluted shares &amp; multiples</text>
+  </g>
+</svg>
+      <figcaption>Master causal flowchart dynamically compiled from the current edition's macro market data, 9-month financial disclosures, issuer financing bridges, and stance gates.</figcaption>
+    </figure>
+    
+        <h3>Multi-Hop Transmission &amp; Three-Horizon Investment Framework</h3>
+        <figure>
+          <svg viewBox="0 0 820 340" role="img" aria-label="Multi-hop economic transmission flowchart with refinancing feedback loop" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#4b5d67"/>
+    </marker>
+    <marker id="arr-fb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#b33d35"/>
+    </marker>
+  </defs>
+  <rect width="820" height="340" rx="8" fill="#ffffff"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" fill="#1a262b">
+    <text x="20" y="24" font-size="12.5" font-weight="700">Multi-Hop Transmission Chain &amp; Refinancing Feedback Loop</text>
+    <!-- Hop 1 -->
+    <rect x="20" y="42" width="160" height="68" rx="7" fill="#fdf3f2" stroke="#b33d35" stroke-width="1.5"/>
+    <text x="100" y="63" text-anchor="middle" font-size="11" font-weight="700" fill="#8f2c26">HOP 1: RATES &amp; CREDIT</text>
+    <text x="100" y="81" text-anchor="middle" font-size="11.5" font-weight="600">TLT tracked · HYG tracked</text>
+    <text x="100" y="98" text-anchor="middle" font-size="10.5" fill="#52656b">Sets cost of new capital</text>
+
+    <line x1="180" y1="76" x2="218" y2="76" stroke="#4b5d67" stroke-width="1.5" marker-end="url(#arr-t)"/>
+    <text x="199" y="68" text-anchor="middle" font-size="9.5" fill="#52656b">spreads</text>
+
+    <!-- Hop 2 -->
+    <rect x="222" y="42" width="170" height="68" rx="7" fill="#fdf5e6" stroke="#c97a16" stroke-width="1.5"/>
+    <text x="307" y="63" text-anchor="middle" font-size="11" font-weight="700" fill="#8b5a14">HOP 2: CAPEX FUNDING</text>
+    <text x="307" y="81" text-anchor="middle" font-size="11.5" font-weight="600">9M Outlay $38.99B</text>
+    <text x="307" y="98" text-anchor="middle" font-size="10.5" fill="#52656b">Prepayments vs ABS vs equity</text>
+
+    <line x1="392" y1="76" x2="430" y2="76" stroke="#4b5d67" stroke-width="1.5" marker-end="url(#arr-t)"/>
+    <text x="411" y="68" text-anchor="middle" font-size="9.5" fill="#52656b">build pace</text>
+
+    <!-- Hop 3 -->
+    <rect x="434" y="42" width="166" height="68" rx="7" fill="#eef5fa" stroke="#245473" stroke-width="1.5"/>
+    <text x="517" y="63" text-anchor="middle" font-size="11" font-weight="700" fill="#245473">HOP 3: COMPUTE SUPPLY</text>
+    <text x="517" y="81" text-anchor="middle" font-size="11.5" font-weight="600">Utilization × GPU Life</text>
+    <text x="517" y="98" text-anchor="middle" font-size="10.5" fill="#52656b">Cash conversion vs obsolescence</text>
+
+    <line x1="600" y1="76" x2="636" y2="76" stroke="#4b5d67" stroke-width="1.5" marker-end="url(#arr-t)"/>
+    <text x="618" y="68" text-anchor="middle" font-size="9.5" fill="#52656b">FCF/sh</text>
+
+    <!-- Hop 4 -->
+    <rect x="640" y="42" width="160" height="68" rx="7" fill="#edf6f3" stroke="#1b6e60" stroke-width="1.5"/>
+    <text x="720" y="63" text-anchor="middle" font-size="11" font-weight="700" fill="#145449">HOP 4: EQUITY VALUE</text>
+    <text x="720" y="81" text-anchor="middle" font-size="11.5" font-weight="600">CRWV &amp; Peers</text>
+    <text x="720" y="98" text-anchor="middle" font-size="10.5" fill="#52656b">Dilution &amp; multiple repricing</text>
+
+    <!-- Dashed Feedback Loop (bottom return path) -->
+    <path d="M 720 110 L 720 144 L 307 144 L 307 114" fill="none" stroke="#b33d35" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arr-fb)"/>
+    <rect x="318" y="131" width="398" height="22" rx="4" fill="#fdf3f2" stroke="#e6bab6"/>
+    <text x="517" y="146" text-anchor="middle" font-size="10.5" font-weight="600" fill="#8f2c26">Feedback loop (2–6q lag): equity price &amp; cash flow govern next-wave funding</text>
+
+    <!-- Three-Horizon Clock Lanes -->
+    <rect x="20" y="176" width="248" height="122" rx="8" fill="#fdf3f2" stroke="#dfb0ac"/>
+    <text x="34" y="198" font-size="11.5" font-weight="700" fill="#8f2c26">SHORT-TERM (0–3 MONTHS)</text>
+    <text x="34" y="216" font-size="11.5" font-weight="600">Tactical &amp; Financing Calendar</text>
+    <text x="34" y="235" font-size="11" fill="#4b5d67">• Capital-raise &amp; credit-spread swings</text>
+    <text x="34" y="252" font-size="11" fill="#4b5d67">• Short-window flows != fair value</text>
+    <text x="34" y="274" font-size="10.5" font-weight="700" fill="#8f2c26">Trigger: 10-K / 20-F share count</text>
+
+    <rect x="286" y="176" width="248" height="122" rx="8" fill="#fdf5e6" stroke="#e2c086"/>
+    <text x="300" y="198" font-size="11.5" font-weight="700" fill="#8b5a14">MEDIUM-TERM (3–12 MONTHS)</text>
+    <text x="300" y="216" font-size="11.5" font-weight="600">2027 Capex &amp; Debt Bridge</text>
+    <text x="300" y="235" font-size="11" fill="#4b5d67">• Prepayments + ABS vs capex residual</text>
+    <text x="300" y="252" font-size="11" fill="#4b5d67">• 2027 principal refinancing execution</text>
+    <text x="300" y="274" font-size="10.5" font-weight="700" fill="#8b5a14">Trigger: IG ABS closing &amp; RPO cash</text>
+
+    <rect x="552" y="176" width="248" height="122" rx="8" fill="#edf6f3" stroke="#9cc9be"/>
+    <text x="566" y="198" font-size="11.5" font-weight="700" fill="#145449">LONG-TERM (1–3 YEARS)</text>
+    <text x="566" y="216" font-size="11.5" font-weight="600">Hardware ROIC &amp; Obsolescence</text>
+    <text x="566" y="235" font-size="11" fill="#4b5d67">• Paid utilization × hourly pricing</text>
+    <text x="566" y="252" font-size="11" fill="#4b5d67">• Replacement capex vs accounting life</text>
+    <text x="566" y="274" font-size="10.5" font-weight="700" fill="#145449">Trigger: Sustained FCF &gt; WACC</text>
+
+    <line x1="268" y1="237" x2="282" y2="237" stroke="#4b5d67" stroke-width="1.4" marker-end="url(#arr-t)"/>
+    <line x1="534" y1="237" x2="548" y2="237" stroke="#4b5d67" stroke-width="1.4" marker-end="url(#arr-t)"/>
+
+    <!-- Semantic color key -->
+    <rect x="20" y="314" width="12" height="10" fill="#b33d35"/><text x="37" y="323" font-size="10.5" fill="#52656b">Risk / adverse shock</text>
+    <rect x="160" y="314" width="12" height="10" fill="#c97a16"/><text x="177" y="323" font-size="10.5" fill="#52656b">Financing thesis</text>
+    <rect x="282" y="314" width="12" height="10" fill="#245473"/><text x="299" y="323" font-size="10.5" fill="#52656b">Structural driver</text>
+    <rect x="405" y="314" width="12" height="10" fill="#1b6e60"/><text x="422" y="323" font-size="10.5" fill="#52656b">Long-run compounding</text>
+  </g>
+</svg>
+          <figcaption>Economic transmission chain with refinancing feedback loop and short-, medium-, and long-term horizon clocks.</figcaption>
+        </figure>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Horizon</th><th>Core Mechanism</th><th>Phase-Transition Trigger</th><th>Conditional Posture</th></tr></thead>
+          <tbody><tr><td><strong>Short-Term (0–3 months)</strong><div style='font-size:12.5px;color:var(--muted)'>Tactical &amp; Financing Calendar</div></td><td>Share prices react first to capital-raise announcements, short-window flows, and credit spreads before operating cash flows materialize.</td><td>Quarterly SEC filings (10-K/20-F/8-K/6-K), diluted share updates, and credit-spread moves (HYG/TLT).</td><td>Wait on uncertified names; use defined-risk structures rather than unhedged leverage.</td></tr><tr><td><strong>Medium-Term (3–12 months)</strong><div style='font-size:12.5px;color:var(--muted)'>2027 Capex &amp; Debt Maturity Bridge</div></td><td>The binding constraint is whether customer prepayments, asset-backed facilities, and cash cover scheduled 2027 debt principal and capex without heavy equity dilution.</td><td>Closing of investment-grade ABS facilities, debt refinancing announcements, and contracted RPO conversion into cash.</td><td>Conditional Long only inside margin-of-safety entry zone once diluted shares and funding bridge clear.</td></tr><tr><td><strong>Long-Term (1–3 years)</strong><div style='font-size:12.5px;color:var(--muted)'>Structural Hardware ROIC &amp; Obsolescence</div></td><td>Durable shareholder compounding depends on paid GPU utilization, realized hourly pricing, and true economic useful life versus accounting depreciation.</td><td>Sustained positive free cash flow after replacement capex and stable multi-year customer renewal pricing.</td><td>Core holding justified only when unit ROIC exceeds weighted cost of capital across chip cycles.</td></tr></tbody>
+        </table></div>
+    <h3>Macro &amp; Credit Backdrop <sup><a class="cite" href="./references.html#ref-7" aria-label="Reference 7">[7]</a></sup></h3><ul><li>Public U.S. Treasury, BLS, BEA, and Federal Reserve releases govern the long-end funding cost backdrop for capital-intensive AI cloud infrastructure.</li><li>Third-party equity and ETF closing price feeds are withheld from this public edition pending commercial redistribution rights.</li></ul>
+    <h3>Thesis &amp; Competing Explanations</h3><div class="table-wrap"><table><thead><tr><th>Claim</th><th>Explanation</th><th>Current Evidence</th><th>What Falsifies It</th></tr></thead><tbody><tr><td><strong>H2</strong> (fact)</td><td>No material 8-K/6-K filed 2026-12-21..2026-12-24</td><td><strong>supported within index; not proof</strong><div style='font-size:12.5px;color:var(--muted)'>no 8-K/6-K dated 2026-12-21..24 (filing index: CRWV fresh, NBIS fresh)</div></td><td>Either issuer has an 8-K/6-K dated in the window</td></tr><tr><td><strong>H3</strong> (fact)</td><td>CRWV Customer A ~98% of Q3 revenue</td><td><strong>corrected by audit (editorial audit): original claim wrong</strong><div style='font-size:12.5px;color:var(--muted)'>committed-contract share 98%; Customer A 24% / B 30% (Q3)</div></td><td>Filing shows 98% is not a single-customer share</td></tr><tr><td><strong>H5</strong> (hypothesis)</td><td>CRWV dilution already priced; post-close liquidity a positive surprise</td><td><strong>open</strong><div style='font-size:12.5px;color:var(--muted)'>Editorial audit note: DDTL 4.5 is restricted facility, not liquidity; no certified diluted count</div></td><td>CRWV underperforms on next earnings/guidance</td></tr><tr><td><strong>H6</strong> (unknown)</td><td>NBIS legal/investigation headlines drove the week</td><td><strong>unverified</strong><div style='font-size:12.5px;color:var(--muted)'>Press only; primary court/SEC documents required</div></td><td>Primary documents absent or immaterial</td></tr></tbody></table></div>
+  </section>
+
+  <section id="market">
+    <h2>3. Primary Filing Scale &amp; Market-Data Licensing Note</h2>
+    <p>Side-by-side primary SEC disclosures highlight the scale gap between operating cash generation and upfront AI server build-out across both issuers. Third-party equity and ETF closing prices are intentionally omitted from this public web edition because standard market-data feeds do not grant public website redistribution rights. <sup><a class="cite" href="./references.html#ref-1" aria-label="Reference 1">[1]</a></sup><sup><a class="cite" href="./references.html#ref-5" aria-label="Reference 5">[5]</a></sup></p>
+    <figure>
+      <svg viewBox="0 0 760 308" role="img" aria-label="Public SEC filing comparison of 9-month 2026 revenue, operating cash flow, capital spending, and cash" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="308" rx="6" fill="#fcfdfc"/><g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif"><text x="16" y="36.0" font-size="13.5" font-weight="700" fill="#142329">CoreWeave, Inc. (CRWV)</text><text x="185.0" y="63.0" text-anchor="end" font-size="11.5" fill="#4b5d67">9M Revenue</text><rect x="195.0" y="50.0" width="165.9" height="17" rx="3" fill="#1b6e60" fill-opacity="0.88"/><text x="368.9" y="63.0" font-size="11.5" font-weight="700" fill="#142329">$8.31B</text><text x="185.0" y="87.0" text-anchor="end" font-size="11.5" fill="#4b5d67">9M Operating Cash Flow</text><rect x="195.0" y="74.0" width="112.5" height="17" rx="3" fill="#2a8c7b" fill-opacity="0.88"/><text x="315.5" y="87.0" font-size="11.5" font-weight="700" fill="#142329">$5.64B</text><text x="185.0" y="111.0" text-anchor="end" font-size="11.5" fill="#4b5d67">9M Cash Capex</text><rect x="195.0" y="98.0" width="470.0" height="17" rx="3" fill="#b33d35" fill-opacity="0.88"/><text x="673.0" y="111.0" font-size="11.5" font-weight="700" fill="#142329">$23.56B</text><text x="185.0" y="135.0" text-anchor="end" font-size="11.5" fill="#4b5d67">Cash &amp; Equivalents (Sep 30)</text><rect x="195.0" y="122.0" width="82.2" height="17" rx="3" fill="#5a717c" fill-opacity="0.88"/><text x="285.2" y="135.0" font-size="11.5" font-weight="700" fill="#142329">$4.12B</text><text x="16" y="164.0" font-size="13.5" font-weight="700" fill="#142329">Nebius Group N.V. (NBIS)</text><text x="185.0" y="191.0" text-anchor="end" font-size="11.5" fill="#4b5d67">9M Revenue</text><rect x="195.0" y="178.0" width="39.1" height="17" rx="3" fill="#1b6e60" fill-opacity="0.88"/><text x="242.1" y="191.0" font-size="11.5" font-weight="700" fill="#142329">$1.96B</text><text x="185.0" y="215.0" text-anchor="end" font-size="11.5" fill="#4b5d67">9M Operating Cash Flow</text><rect x="195.0" y="202.0" width="84.4" height="17" rx="3" fill="#2a8c7b" fill-opacity="0.88"/><text x="287.4" y="215.0" font-size="11.5" font-weight="700" fill="#142329">$4.23B</text><text x="185.0" y="239.0" text-anchor="end" font-size="11.5" fill="#4b5d67">9M Cash Capex</text><rect x="195.0" y="226.0" width="307.9" height="17" rx="3" fill="#b33d35" fill-opacity="0.88"/><text x="510.9" y="239.0" font-size="11.5" font-weight="700" fill="#142329">$15.43B</text><text x="185.0" y="263.0" text-anchor="end" font-size="11.5" fill="#4b5d67">Cash &amp; Equivalents (Sep 30)</text><rect x="195.0" y="250.0" width="148.1" height="17" rx="3" fill="#5a717c" fill-opacity="0.88"/><text x="351.1" y="263.0" font-size="11.5" font-weight="700" fill="#142329">$7.43B</text><text x="16" y="300" font-size="11" fill="#52656b">Source: U.S. SEC EDGAR filings for period ended September 30, 2026 (CoreWeave Form 10-Q; Nebius Form 6-K Ex. 99.1). USD billions.</text></g></svg>
+      <figcaption>Primary U.S. SEC EDGAR disclosures for the nine months ended September 30, 2026 (CoreWeave Form 10-Q; Nebius Form 6-K Exhibit 99.1). USD billions. <sup><a class="cite" href="./references.html#ref-1" aria-label="Reference 1">[1]</a></sup><sup><a class="cite" href="./references.html#ref-5" aria-label="Reference 5">[5]</a></sup></figcaption>
+    </figure>
+  </section>
+
+  <section id="cash">
+    <h2>4. Follow the Cash: Capital Intensity vs Cash Quality</h2>
+    <p>Buying AI server clusters resembles buying a fleet of industrial machines upfront and recovering the investment over years of utilization. Reported operating cash flow can look reassuring while customer prepayments are flowing in, yet total cash out the door for equipment remains multiples of current revenue. Subtracting the deferred-revenue movement is a mechanical sensitivity—not an alternative accounting measure—that reveals how much operating cash depends on upfront customer advances. <sup><a class="cite" href="./references.html#ref-1" aria-label="Reference 1">[1]</a></sup><sup><a class="cite" href="./references.html#ref-5" aria-label="Reference 5">[5]</a></sup></p>
+    <figure>
+      <svg viewBox="0 0 800 276" role="img" aria-label="Operating cash versus capital spending and cash quality sensitivity" xmlns="http://www.w3.org/2000/svg"><line x1="398" y1="12" x2="398" y2="264" stroke="#e2e8e5"/><g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif"><text x="16" y="24" font-size="12.5" font-weight="700" fill="#1a262b">A. 9M Operating Cash vs Cash Capex</text><rect x="16" y="34" width="12" height="10" fill="#1b6e60"/><text x="33" y="43" font-size="11" fill="#52656b">Operating Cash (CFO)</text><rect x="155" y="34" width="12" height="10" fill="#9fb0ae"/><text x="172" y="43" font-size="11" fill="#52656b">Cash Capex</text><text x="16" y="66" font-size="13" font-weight="700" fill="#1a262b">CRWV <tspan font-weight="400" fill="#52656b" font-size="11.5"> · Capex/Rev 2.8x</tspan></text><rect x="16" y="76" width="63.4" height="21" rx="3" fill="#1b6e60"/><text x="85.4" y="91" font-size="12" font-weight="600" fill="#1a262b">$5.64B</text><rect x="16" y="103" width="265.0" height="21" rx="3" fill="#9fb0ae"/><text x="287.0" y="118" font-size="12" font-weight="600" fill="#1a262b">$23.56B</text><text x="16" y="168" font-size="13" font-weight="700" fill="#1a262b">NBIS <tspan font-weight="400" fill="#52656b" font-size="11.5"> · Capex/Rev 7.9x</tspan></text><rect x="16" y="178" width="47.6" height="21" rx="3" fill="#1b6e60"/><text x="69.6" y="193" font-size="12" font-weight="600" fill="#1a262b">$4.23B</text><rect x="16" y="205" width="173.6" height="21" rx="3" fill="#9fb0ae"/><text x="195.6" y="220" font-size="12" font-weight="600" fill="#1a262b">$15.43B</text><text x="418" y="24" font-size="12.5" font-weight="700" fill="#1a262b">B. Cash-Quality Sensitivity (Not GAAP CFO)</text><rect x="418" y="34" width="12" height="10" fill="#1b6e60"/><text x="435" y="43" font-size="11" fill="#52656b">Reported CFO</text><rect x="520" y="34" width="12" height="10" fill="#b33d35"/><text x="537" y="43" font-size="11" fill="#52656b">CFO less Deferred Rev Move</text><line x1="585.0" y1="54" x2="585.0" y2="262" stroke="#9aadaa" stroke-dasharray="3 3"/><text x="418" y="66" font-size="13" font-weight="700" fill="#1a262b">CRWV</text><rect x="585.0" y="76" width="135.0" height="21" rx="3" fill="#1b6e60"/><text x="726.0" y="91" text-anchor="start" font-size="12" font-weight="600" fill="#1a262b">+$5.64B</text><rect x="585.0" y="103" width="51.4" height="21" rx="3" fill="#5a717c"/><text x="642.4" y="118" text-anchor="start" font-size="12" font-weight="600" fill="#5a717c">+$2.15B</text><text x="418" y="168" font-size="13" font-weight="700" fill="#1a262b">NBIS</text><rect x="585.0" y="178" width="101.3" height="21" rx="3" fill="#1b6e60"/><text x="692.3" y="193" text-anchor="start" font-size="12" font-weight="600" fill="#1a262b">+$4.23B</text><rect x="498.8" y="205" width="86.2" height="21" rx="3" fill="#b33d35"/><text x="492.8" y="220" text-anchor="end" font-size="12" font-weight="600" fill="#b33d35">−$3.60B</text></g></svg>
+      <figcaption>Panel A compares reported 9-month operating cash flow against cash capital spending. Panel B shows a mechanical sensitivity removing deferred-revenue cash-flow movements (not GAAP CFO). <sup><a class="cite" href="./references.html#ref-1" aria-label="Reference 1">[1]</a></sup><sup><a class="cite" href="./references.html#ref-5" aria-label="Reference 5">[5]</a></sup></figcaption>
+    </figure>
+  </section>
+
+  <section id="financing">
+    <h2>5. Financing Architecture &amp; Runway</h2>
+    <p>Because operating cash flow does not self-fund the build-out, the structure and timing of outside capital govern equity risk. Two companies in the same industry can carry completely different refinancing profiles depending on whether funding arrives as customer prepayments, restricted contract loans, or scheduled corporate debt maturities.</p>
+    <figure>
+      <svg viewBox="0 0 780 294" role="img" aria-label="Issuer financing bridge and debt obligation comparison" xmlns="http://www.w3.org/2000/svg"><g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif"><text x="20" y="32" font-size="13.5" font-weight="700" fill="#1a262b">CoreWeave, Inc. (CRWV) — Pro Forma Liquidity vs Scheduled Debt Principal</text><text x="115" y="61" text-anchor="end" font-size="11.5" font-weight="700" fill="#145449">PF Liquidity</text><rect x="124" y="46" width="350.0" height="21" rx="3" fill="#1b6e60"/><text x="482.0" y="61" font-size="11.5" font-weight="600" fill="#145449">$12.80B (1.17x 2027 principal)</text><text x="115" y="89" text-anchor="end" font-size="11.5" fill="#4b5d67">2026 rem debt</text><rect x="124" y="74" width="66.5" height="20" rx="3" fill="#7b9196"/><text x="198.5" y="89" font-size="11.5" font-weight="600" fill="#1a262b">$2.43B</text><text x="115" y="115" text-anchor="end" font-size="11.5" fill="#4b5d67">2027 debt</text><rect x="124" y="100" width="300.1" height="20" rx="3" fill="#b57524"/><text x="432.1" y="115" font-size="11.5" font-weight="600" fill="#1a262b">$10.97B</text><text x="115" y="141" text-anchor="end" font-size="11.5" fill="#4b5d67">2028 debt</text><rect x="124" y="126" width="149.8" height="20" rx="3" fill="#7b9196"/><text x="281.8" y="141" font-size="11.5" font-weight="600" fill="#1a262b">$5.48B</text><text x="115" y="167" text-anchor="end" font-size="11.5" fill="#4b5d67">2029 debt</text><rect x="124" y="152" width="129.3" height="20" rx="3" fill="#7b9196"/><text x="261.3" y="167" font-size="11.5" font-weight="600" fill="#1a262b">$4.73B</text><text x="20" y="206" font-size="13.5" font-weight="700" fill="#1a262b">Nebius Group N.V. (NBIS) — 2027 Funding Stack (Midpoint $42.50B Capex)</text><rect x="20" y="216" width="313.4" height="32" rx="3" fill="#1b6e60"/><text x="176.7" y="237" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Prepayments $18.50B</text><rect x="333.4" y="216" width="262.6" height="32" fill="#5a717c"/><text x="464.7" y="237" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Implied ABS $15.50B</text><rect x="596.0" y="216" width="144.0" height="32" rx="3" fill="#d9a44a"/><text x="668.0" y="237" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a262b">Residual $8.50B</text><text x="20" y="266" font-size="11.5" fill="#52656b">Range: $6.00B best (85% cov on $40.00B) to $11.25B worst (75% cov on $45.00B). Sep-30 cash: $7.43B (not a standalone 2027 offset).</text></g></svg>
+      <figcaption>Dynamic financing bridge comparing 2027 capital coverage and scheduled debt principal against pro forma liquidity. Restricted facilities are excluded from unrestricted liquidity. <sup><a class="cite" href="./references.html#ref-1" aria-label="Reference 1">[1]</a></sup><sup><a class="cite" href="./references.html#ref-2" aria-label="Reference 2">[2]</a></sup><sup><a class="cite" href="./references.html#ref-3" aria-label="Reference 3">[3]</a></sup><sup><a class="cite" href="./references.html#ref-6" aria-label="Reference 6">[6]</a></sup></figcaption>
+    </figure>
+    
+            <h3>CoreWeave, Inc. (CRWV): Debt Schedule, Contracts &amp; Dilution <sup><a class="cite" href="./references.html#ref-1" aria-label="Reference 1">[1]</a></sup><sup><a class="cite" href="./references.html#ref-2" aria-label="Reference 2">[2]</a></sup><sup><a class="cite" href="./references.html#ref-3" aria-label="Reference 3">[3]</a></sup></h3>
+            <p>Pro forma liquidity of $12.80B (including undrawn borrowing facilities) covers scheduled 2027 debt principal ($10.97B) by 1.17x before accounting for 2027 operating cash flow and capital spending. Reported remaining performance obligations stand at $132.30B (future contracted revenue over multiple years, not immediate cash). Committed contracts represent 98% of Q3 revenue, while the top two disclosed customers account for 24% and 30% respectively (not a single 98% customer). The $4.35B delayed-draw facility is restricted to customer-contract infrastructure and is excluded from unrestricted liquidity. Uncommenced leases of $47.40B span 7–17 years and are not all due in 2027.</p>
+            <h3>Nebius Group N.V. (NBIS): 2027 Build-Out Funding Sensitivity <sup><a class="cite" href="./references.html#ref-5" aria-label="Reference 5">[5]</a></sup><sup><a class="cite" href="./references.html#ref-6" aria-label="Reference 6">[6]</a></sup></h3>
+            <p>Management outlines $40.00B–$45.00B in 2027 capital spending, targeting 75%–85% coverage from customer prepayments and asset-backed financing. Separating the residual range from September cash prevents overstating standalone equity runway.</p>
+            <div class="table-wrap"><table>
+              <thead><tr><th>2027 Spending Case</th><th class="num">Capital Spending</th><th class="num">Assumed Coverage</th><th class="num">Uncovered Residual</th></tr></thead>
+              <tbody>
+                <tr><td>Lower need (best)</td><td class="num">$40.00B</td><td class="num">85%</td><td class="num"><strong>$6.00B</strong></td></tr>
+                <tr><td>Midpoint</td><td class="num">$42.50B</td><td class="num">80%</td><td class="num"><strong>$8.50B</strong></td></tr>
+                <tr><td>Higher need (worst)</td><td class="num">$45.00B</td><td class="num">75%</td><td class="num"><strong>$11.25B</strong></td></tr>
+              </tbody>
+            </table></div>
+  </section>
+
+  <section id="scenarios">
+    <h2>6. Valuation Discipline &amp; Four-Path Scenario Matrix</h2>
+    <p>Where diluted share counts and supported valuation multiples are complete, fair value ranges and margin-of-safety entry zones are plotted directly against market price. Where those inputs remain uncertified, the valuation gate stays explicitly blocked rather than filling the gap with invented targets. Where valuation inputs remain uncertified in public filings, no point target is invented.</p>
+    <figure>
+      <svg viewBox="0 0 760 196" role="img" aria-label="Valuation readiness gate showing verified inputs versus blockers" xmlns="http://www.w3.org/2000/svg"><g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif"><text x="16" y="24" font-size="13" font-weight="700" fill="#1a262b">Valuation Readiness Gate — Verified Inputs vs Decision-Critical Blockers (No Fabricated Targets)</text><text x="16" y="60" font-size="12.5" font-weight="700" fill="#1a262b">CRWV — CoreWeave, Inc.</text><rect x="16" y="68" width="136" height="40" rx="6" fill="#fdf3f2" stroke="#b33d35"/><text x="26" y="85" font-size="11" font-weight="700" fill="#8f2c26">Market Close</text><text x="26" y="100" font-size="11" fill="#4b5d67">n/a</text><rect x="164" y="68" width="136" height="40" rx="6" fill="#edf6f3" stroke="#1b6e60"/><text x="174" y="85" font-size="11" font-weight="700" fill="#145449">9M Cash &amp; Debt</text><text x="174" y="100" font-size="11" fill="#4b5d67">Sep 30, 2026</text><rect x="312" y="68" width="136" height="40" rx="6" fill="#fdf3f2" stroke="#b33d35"/><text x="322" y="85" font-size="11" font-weight="700" fill="#8f2c26">Diluted Shares</text><text x="322" y="100" font-size="11" fill="#4b5d67">Uncertified</text><rect x="460" y="68" width="136" height="40" rx="6" fill="#fdf3f2" stroke="#b33d35"/><text x="470" y="85" font-size="11" font-weight="700" fill="#8f2c26">EV Multiples</text><text x="470" y="100" font-size="11" fill="#4b5d67">Missing</text><rect x="608" y="68" width="136" height="40" rx="6" fill="#fdf3f2" stroke="#b33d35"/><text x="618" y="85" font-size="11" font-weight="700" fill="#8f2c26">Entry Zone</text><text x="618" y="100" font-size="11" fill="#4b5d67">Blocked</text><text x="16" y="136" font-size="12.5" font-weight="700" fill="#1a262b">NBIS — Nebius Group N.V.</text><rect x="16" y="144" width="136" height="40" rx="6" fill="#fdf3f2" stroke="#b33d35"/><text x="26" y="161" font-size="11" font-weight="700" fill="#8f2c26">Market Close</text><text x="26" y="176" font-size="11" fill="#4b5d67">n/a</text><rect x="164" y="144" width="136" height="40" rx="6" fill="#edf6f3" stroke="#1b6e60"/><text x="174" y="161" font-size="11" font-weight="700" fill="#145449">9M Cash &amp; Debt</text><text x="174" y="176" font-size="11" fill="#4b5d67">Sep 30, 2026</text><rect x="312" y="144" width="136" height="40" rx="6" fill="#fdf3f2" stroke="#b33d35"/><text x="322" y="161" font-size="11" font-weight="700" fill="#8f2c26">Diluted Shares</text><text x="322" y="176" font-size="11" fill="#4b5d67">Uncertified</text><rect x="460" y="144" width="136" height="40" rx="6" fill="#fdf3f2" stroke="#b33d35"/><text x="470" y="161" font-size="11" font-weight="700" fill="#8f2c26">EV Multiples</text><text x="470" y="176" font-size="11" fill="#4b5d67">Missing</text><rect x="608" y="144" width="136" height="40" rx="6" fill="#fdf3f2" stroke="#b33d35"/><text x="618" y="161" font-size="11" font-weight="700" fill="#8f2c26">Entry Zone</text><text x="618" y="176" font-size="11" fill="#4b5d67">Blocked</text></g></svg>
+      <figcaption>Dynamic valuation range and readiness gate derived from the current run's verified financial inputs and investor portfolio criteria.</figcaption>
+    </figure>
+    <h3>Scenario Matrix (12–18 Month Horizon)</h3>
+    <p style="font-size:14px;color:var(--muted)"><em>Unweighted scenario paths — subjective point probabilities are omitted rather than fabricated. Explicit triggers below define what shifts the thesis from one regime to another.</em></p>
+    <div class="scen-grid">
+        <div class="scen bull">
+          <div class="scen-title"><span>Bull Case</span><span class="badge gate">12–18 months</span></div>
+          <p><strong>Trigger:</strong> Hyperscaler compute demand sustains &gt;80% paid utilization, credit spreads stay tight, NBIS closes upper-range coverage (85%, residual $6.00B) and CRWV refinances $10.97B 2027 principal smoothly.</p>
+          <p><strong>Expected Path:</strong> Operating cash flow expands faster than interest and lease obligations; asset-backed facilities close on investment-grade terms; equity dilution moderates. Valuation anchor: Fair values remain unestablished until diluted shares and multiples are verified.</p>
+          <p><strong>Disconfirming Signal:</strong> Paid utilization slips below 75%, ABS spreads widen &gt;150bp, or customer prepayments lag guidance.</p>
+          <p><strong>Positioning:</strong> Supports selective Long exposure ONLY where market price offers margin of safety below base fair value and diluted shares are certified.</p>
+        </div>
+        <div class="scen base">
+          <div class="scen-title"><span>Base Case</span><span class="badge gate">12–18 months</span></div>
+          <p><strong>Trigger:</strong> AI infrastructure demand grows robustly, but capital intensity remains high and financing arrives sequentially rather than upfront. NBIS operates near midpoint coverage (residual $8.50B); CRWV relies on pro forma liquidity ($12.80B, 1.17x 2027 principal) plus rolling contract facilities.</p>
+          <p><strong>Expected Path:</strong> Revenue scales rapidly while free cash flow stays deeply negative during the build-out; share prices trade on financing milestones and diluted share-count updates rather than headline bookings. Valuation anchor: Fair values remain unestablished until diluted shares and multiples are verified.</p>
+          <p><strong>Disconfirming Signal:</strong> Material equity issuance below book/prior offering price, or simultaneous hyperscaler capex cuts.</p>
+          <p><strong>Positioning:</strong> Maintain disciplined Wait on provisional names; favor balance-sheet-backed exposure or wait for verified entry zones.</p>
+        </div>
+        <div class="scen bear">
+          <div class="scen-title"><span>Bear Case</span><span class="badge gate">12–18 months</span></div>
+          <p><strong>Trigger:</strong> Long-end Treasury yields rise or high-yield credit widens, slowing asset-backed financing; NBIS coverage slips to 75% (residual $11.25B), while CRWV faces refinancing friction on $10.97B 2027 principal alongside GPU depreciation pressure.</p>
+          <p><strong>Expected Path:</strong> Dilutive equity/warrant issuance compresses per-share value even if top-line revenue grows; older GPU cohorts face faster economic obsolescence than 4–5 year accounting schedules imply. Valuation anchor: Fair values remain unestablished until diluted shares and multiples are verified.</p>
+          <p><strong>Disconfirming Signal:</strong> Sustained positive ex-prepayment operating cash flow and multi-year non-dilutive debt rollovers.</p>
+          <p><strong>Positioning:</strong> Avoid catching falling knives without certified dilution ceilings; consider Short / Reduce only when price exceeds bull value and borrow/squeeze risks are bounded.</p>
+        </div>
+        <div class="scen tail">
+          <div class="scen-title"><span>Conditional Tail Risk</span><span class="badge gate">6–24 months (conditional)</span></div>
+          <p><strong>Trigger:</strong> Simultaneous credit-market freeze and major hyperscaler capex digestion (or loss/renegotiation of a top-two customer representing &gt;25% of revenue) while uncommenced lease obligations begin coming online.</p>
+          <p><strong>Expected Path:</strong> Liquidity buffers drain rapidly as fixed lease and debt service collide with idle GPU clusters; distressed equity dilution or debt-for-equity restructuring dominates equity outcomes.</p>
+          <p><strong>Disconfirming Signal:</strong> Investment-grade credit markets remain wide open and multi-year take-or-pay contracts enforce without renegotiation.</p>
+          <p><strong>Positioning:</strong> Capital preservation dominates; enforce strict single-position concentration limits and require verified balance-sheet runway.</p>
+        </div></div>
+    <div class="trigger-banner">
+      <strong>Upgrade / Downgrade Trigger:</strong> Moving from <em>Provisional / Wait</em> to an actionable <em>Long</em> requires certified post-offering diluted shares, verified funding commitments covering 2027 obligations, and a market price inside the margin-of-safety entry zone. Widening credit spreads or coverage shortfalls below guidance shift the balance toward the <em>Bear</em> path.
+    </div>
+  </section>
+
+  
+        <section id="simulation">
+          <h2>6B. Scenario Simulation, Assumed-Volatility Benchmark &amp; Sensitivity</h2>
+          <p><strong>Simulation Basis:</strong> Illustrative normalized-index stress simulation (Base Index = 100.0) pairing verified public U.S. SEC EDGAR financial disclosures with assumed volatility and scenario probability weights. Third-party equity closing prices are intentionally withheld from this public edition pending commercial redistribution rights; simulated values are NOT market quotes, verified forecasts, or fair-value price targets. The simulation works out what the scenario inputs imply — it does not prove the inputs are right. (4,000 paths, 26 weeks, fixed random seed 7, simulation standard error ±$0.42.)</p>
+          <div class="two-col" style="margin:12px 0 16px"><div class="box"><h3 style="margin-top:0;color:var(--teal);font-size:14.5px">Sourced Market &amp; Filing Evidence</h3><ul><li>CoreWeave Form 10-Q (period ended 2026-09-30): 9M revenue $8.31B, CFO $5.64B, capex $23.56B, liquidity $9.84B, 2027 debt principal $10.97B, RPO $132.3B, uncommenced leases $47.4B</li><li>CoreWeave Form 8-K (closed 2026-12-09 &amp; filed 2026-12-14): $2.96B equity offering net proceeds; $4.35B restricted DDTL 4.5 facility</li><li>Nebius Form 6-K Ex. 99.1 &amp; Ex. 99.2 (period ended 2026-09-30 / letter 2026-11-12): 9M revenue $1.96B, CFO $4.23B (deferred rev move $7.83B), capex $15.43B, cash $7.43B, 2027 capex guidance $40B–$45B</li></ul></div><div class="box"><h3 style="margin-top:0;color:var(--amber);font-size:14.5px">Assumed Simulation Inputs (Not Market Quotes)</h3><ul><li>Normalized starting scale: Base Index = 100.0 (third-party equity closing prices withheld from public edition)</li><li>Illustrative 26-week stress bands around Base Index 100 (Base 88–108, Bull 112–135, Bear 65–84, Tail 42–60)</li><li>Subjective scenario probability weights (45% / 25% / 22% / 8%)</li><li>Assumed annualized volatilities (55% / 62%) and cross-issuer correlation (0.72) — not option-implied quotes or empirical covariance</li></ul></div></div>
+          <div class="kv-row" style="margin-bottom:14px">
+            <div><strong>CRWV Common-Horizon Sim Mean (26w):</strong> $96.53 (-3.47% vs Base Index 100)</div>
+            <div><strong>Weighted Target (Arith / Geom):</strong> $95.44 / $94.88</div>
+            <div><strong>5th–95th Band vs Assumed-Volatility No-View Benchmark:</strong> $52.01–$140.48 vs $47.46–$182.76</div>
+            <div><strong>P(CRWV ends &gt; Base 100):</strong> 45% · <span style="color:var(--muted)">drift-adjusted post-horizon walk</span></div>
+          </div>
+          <figure>
+            <svg viewBox="0 0 820 422" role="img" aria-label="Per-scenario Monte Carlo fans, terminal distribution versus no-view benchmark, and probability sensitivity tornado" xmlns="http://www.w3.org/2000/svg"><rect width="820" height="422" rx="8" fill="#ffffff"/><g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif"><text x="18" y="22" font-size="12.5" font-weight="700" fill="#1a262b">A. Per-Scenario Simulated Price Fans — CRWV (4,000 paths, 26w, seed 7)</text><rect x="26.0" y="32" width="181.0" height="162" rx="6" fill="#f9fbfa" stroke="#e2e8e5"/><text x="32.0" y="48" font-size="11" font-weight="700" fill="#c97a16">Base (45%)</text><line x1="30.0" y1="119.6" x2="203.0" y2="119.6" stroke="#9aadaa" stroke-dasharray="3 3"/><polygon points="30.0,119.6 36.7,108.5 43.3,103.5 50.0,101.2 56.6,97.2 63.3,96.4 69.9,94.3 76.6,92.3 83.2,91.4 89.9,91.2 96.5,89.4 103.2,89.1 109.8,89.5 116.5,88.7 123.2,87.3 129.8,87.0 136.5,88.2 143.1,87.5 149.8,87.4 156.4,88.5 163.1,89.5 169.7,89.9 176.4,92.2 183.0,93.1 189.7,95.9 196.3,96.9 203.0,99.0 203.0,139.3 196.3,141.0 189.7,141.6 183.0,142.1 176.4,143.0 169.7,142.6 163.1,143.4 156.4,144.4 149.8,144.7 143.1,145.2 136.5,144.6 129.8,144.9 123.2,145.4 116.5,145.6 109.8,144.9 103.2,144.6 96.5,143.2 89.9,143.7 83.2,142.8 76.6,140.8 69.9,140.5 63.3,139.2 56.6,137.6 50.0,135.6 43.3,133.1 36.7,129.2 30.0,119.6" fill="#c97a16" fill-opacity="0.14"/><polygon points="30.0,119.6 36.7,115.5 43.3,113.8 50.0,113.2 56.6,112.1 63.3,111.9 69.9,111.2 76.6,110.4 83.2,109.5 89.9,109.6 96.5,109.2 103.2,108.6 109.8,109.0 116.5,109.2 123.2,109.7 129.8,109.6 136.5,109.7 143.1,109.3 149.8,108.5 156.4,109.8 163.1,110.0 169.7,110.2 176.4,110.0 183.0,110.8 189.7,111.1 196.3,112.3 203.0,112.7 203.0,129.3 196.3,129.8 189.7,130.0 183.0,130.1 176.4,130.8 169.7,131.0 163.1,131.8 156.4,131.9 149.8,131.4 143.1,131.5 136.5,131.4 129.8,132.0 123.2,131.9 116.5,132.5 109.8,131.7 103.2,131.5 96.5,131.1 89.9,130.8 83.2,130.3 76.6,130.0 69.9,129.1 63.3,129.1 56.6,128.5 50.0,127.2 43.3,125.8 36.7,123.9 30.0,119.6" fill="#c97a16" fill-opacity="0.28"/><polyline points="30.0,119.6 36.7,120.0 43.3,120.1 50.0,120.5 56.6,120.9 63.3,120.8 69.9,120.3 76.6,120.4 83.2,120.8 89.9,120.7 96.5,121.0 103.2,120.8 109.8,121.3 116.5,121.2 123.2,121.6 129.8,121.2 136.5,121.8 143.1,121.1 149.8,121.3 156.4,121.1 163.1,121.4 169.7,121.3 176.4,121.3 183.0,121.2 189.7,121.0 196.3,121.4 203.0,121.0" fill="none" stroke="#c97a16" stroke-width="2.2"/><text x="201.0" y="116.0" text-anchor="end" font-size="10.5" font-weight="700" fill="#c97a16">$98.4</text><text x="30.0" y="190" font-size="9.5" fill="#52656b">0w</text><text x="203.0" y="190" text-anchor="end" font-size="9.5" fill="#52656b">26w</text><rect x="221.0" y="32" width="181.0" height="162" rx="6" fill="#f9fbfa" stroke="#e2e8e5"/><text x="227.0" y="48" font-size="11" font-weight="700" fill="#1b6e60">Bull (25%)</text><line x1="225.0" y1="119.6" x2="398.0" y2="119.6" stroke="#9aadaa" stroke-dasharray="3 3"/><polygon points="225.0,119.6 231.7,108.7 238.3,104.3 245.0,99.5 251.6,95.5 258.3,92.6 264.9,88.0 271.6,85.7 278.2,84.2 284.9,81.7 291.5,79.4 298.2,78.9 304.8,76.8 311.5,74.5 318.2,74.4 324.8,72.7 331.5,72.6 338.1,72.1 344.8,67.1 351.4,66.9 358.1,68.2 364.7,69.2 371.4,68.1 378.0,71.2 384.7,70.6 391.3,70.5 398.0,71.5 398.0,121.1 391.3,124.0 384.7,125.7 378.0,128.0 371.4,130.3 364.7,131.9 358.1,132.0 351.4,132.5 344.8,133.7 338.1,134.5 331.5,134.2 324.8,135.1 318.2,138.1 311.5,137.1 304.8,138.6 298.2,137.8 291.5,137.9 284.9,137.5 278.2,137.5 271.6,137.1 264.9,137.7 258.3,136.5 251.6,134.9 245.0,134.0 238.3,131.6 231.7,128.6 225.0,119.6" fill="#1b6e60" fill-opacity="0.14"/><polygon points="225.0,119.6 231.7,115.2 238.3,112.8 245.0,110.8 251.6,108.7 258.3,107.9 264.9,106.2 271.6,104.8 278.2,103.7 284.9,102.1 291.5,100.6 298.2,99.0 304.8,98.0 311.5,97.1 318.2,95.7 324.8,95.8 331.5,94.7 338.1,95.3 344.8,93.2 351.4,92.8 358.1,91.0 364.7,91.9 371.4,91.0 378.0,90.8 384.7,89.1 391.3,90.3 398.0,89.6 398.0,110.1 391.3,111.9 384.7,112.5 378.0,114.0 371.4,114.5 364.7,116.4 358.1,117.4 351.4,118.7 344.8,119.0 338.1,120.7 331.5,120.7 324.8,120.8 318.2,121.3 311.5,122.5 304.8,123.4 298.2,124.0 291.5,124.2 284.9,124.1 278.2,124.7 271.6,125.2 264.9,125.0 258.3,125.2 251.6,125.2 245.0,125.2 238.3,124.6 231.7,123.5 225.0,119.6" fill="#1b6e60" fill-opacity="0.28"/><polyline points="225.0,119.6 231.7,119.4 238.3,119.0 245.0,118.7 251.6,117.5 258.3,116.4 264.9,115.7 271.6,115.6 278.2,114.7 284.9,114.3 291.5,113.3 298.2,111.8 304.8,111.8 311.5,110.9 318.2,110.3 324.8,108.7 331.5,109.2 338.1,108.8 344.8,108.3 351.4,107.2 358.1,106.2 364.7,105.0 371.4,104.7 378.0,103.2 384.7,102.1 391.3,100.8 398.0,100.6" fill="none" stroke="#1b6e60" stroke-width="2.2"/><text x="396.0" y="95.6" text-anchor="end" font-size="10.5" font-weight="700" fill="#1b6e60">$123.0</text><text x="225.0" y="190" font-size="9.5" fill="#52656b">0w</text><text x="398.0" y="190" text-anchor="end" font-size="9.5" fill="#52656b">26w</text><rect x="416.0" y="32" width="181.0" height="162" rx="6" fill="#f9fbfa" stroke="#e2e8e5"/><text x="422.0" y="48" font-size="11" font-weight="700" fill="#b33d35">Bear (22%)</text><line x1="420.0" y1="119.6" x2="593.0" y2="119.6" stroke="#9aadaa" stroke-dasharray="3 3"/><polygon points="420.0,119.6 426.7,110.0 433.3,106.7 440.0,103.9 446.6,102.2 453.3,101.9 459.9,99.5 466.6,100.0 473.2,99.6 479.9,100.9 486.5,100.9 493.2,100.4 499.8,100.1 506.5,100.7 513.2,101.6 519.8,101.8 526.5,104.1 533.1,104.0 539.8,105.0 546.4,107.6 553.1,108.4 559.7,109.9 566.4,112.9 573.0,115.0 579.7,117.4 586.3,119.1 593.0,118.2 593.0,157.3 586.3,157.2 579.7,157.2 573.0,157.3 566.4,156.8 559.7,156.8 553.1,156.8 546.4,155.5 539.8,155.5 533.1,155.5 526.5,153.9 519.8,154.0 513.2,153.8 506.5,153.1 499.8,151.2 493.2,150.2 486.5,149.9 479.9,147.9 473.2,146.6 466.6,145.8 459.9,144.5 453.3,141.8 446.6,140.0 440.0,137.6 433.3,134.7 426.7,130.2 420.0,119.6" fill="#b33d35" fill-opacity="0.14"/><polygon points="420.0,119.6 426.7,116.5 433.3,116.1 440.0,115.2 446.6,115.6 453.3,115.2 459.9,116.2 466.6,117.3 473.2,117.1 479.9,117.5 486.5,119.1 493.2,118.6 499.8,120.0 506.5,120.5 513.2,122.1 519.8,122.7 526.5,122.6 533.1,123.8 539.8,124.9 546.4,125.9 553.1,127.2 559.7,127.3 566.4,128.6 573.0,129.5 579.7,130.5 586.3,131.8 593.0,133.0 593.0,148.8 586.3,148.7 579.7,148.4 573.0,148.1 566.4,147.3 559.7,146.2 553.1,146.1 546.4,145.3 539.8,144.8 533.1,143.9 526.5,143.2 519.8,142.2 513.2,140.8 506.5,139.9 499.8,139.1 493.2,138.1 486.5,137.5 479.9,137.1 473.2,136.1 466.6,135.2 459.9,133.6 453.3,132.8 446.6,130.7 440.0,129.1 433.3,127.2 426.7,125.1 420.0,119.6" fill="#b33d35" fill-opacity="0.28"/><polyline points="420.0,119.6 426.7,121.0 433.3,121.7 440.0,123.0 446.6,124.5 453.3,125.0 459.9,125.8 466.6,126.4 473.2,127.2 479.9,128.7 486.5,129.4 493.2,129.6 499.8,129.9 506.5,130.9 513.2,131.9 519.8,132.7 526.5,133.8 533.1,135.1 539.8,135.8 546.4,136.7 553.1,137.0 559.7,138.2 566.4,138.8 573.0,139.2 579.7,140.4 586.3,140.5 593.0,141.4" fill="none" stroke="#b33d35" stroke-width="2.2"/><text x="591.0" y="136.4" text-anchor="end" font-size="10.5" font-weight="700" fill="#b33d35">$73.8</text><text x="420.0" y="190" font-size="9.5" fill="#52656b">0w</text><text x="593.0" y="190" text-anchor="end" font-size="9.5" fill="#52656b">26w</text><rect x="611.0" y="32" width="181.0" height="162" rx="6" fill="#f9fbfa" stroke="#e2e8e5"/><text x="617.0" y="48" font-size="11" font-weight="700" fill="#6f42c1">Tail (8%)</text><line x1="615.0" y1="119.6" x2="788.0" y2="119.6" stroke="#9aadaa" stroke-dasharray="3 3"/><polygon points="615.0,119.6 621.7,111.4 628.3,109.2 635.0,107.3 641.6,107.4 648.3,110.2 654.9,111.9 661.6,113.6 668.2,114.0 674.9,115.0 681.5,112.8 688.2,114.2 694.8,117.1 701.5,118.9 708.2,118.7 714.8,119.0 721.5,121.0 728.1,121.6 734.8,124.0 741.4,122.4 748.1,127.3 754.7,127.7 761.4,130.7 768.0,133.9 774.7,133.9 781.3,134.1 788.0,136.8 788.0,175.9 781.3,175.1 774.7,174.1 768.0,173.9 761.4,172.5 754.7,172.7 748.1,171.0 741.4,169.8 734.8,168.8 728.1,168.1 721.5,165.6 714.8,165.2 708.2,164.4 701.5,164.0 694.8,161.7 688.2,159.6 681.5,157.9 674.9,154.8 668.2,155.1 661.6,150.8 654.9,149.4 648.3,145.9 641.6,143.2 635.0,138.9 628.3,136.1 621.7,130.1 615.0,119.6" fill="#6f42c1" fill-opacity="0.14"/><polygon points="615.0,119.6 621.7,117.6 628.3,117.9 635.0,118.6 641.6,119.2 648.3,122.4 654.9,123.4 661.6,125.2 668.2,126.7 674.9,126.6 681.5,127.5 688.2,129.9 694.8,132.3 701.5,133.8 708.2,135.8 714.8,138.1 721.5,139.1 728.1,139.8 734.8,141.3 741.4,142.8 748.1,144.7 754.7,145.5 761.4,147.3 768.0,148.4 774.7,149.3 781.3,151.6 788.0,152.7 788.0,167.2 781.3,166.7 774.7,165.5 768.0,164.7 761.4,163.2 754.7,162.1 748.1,161.0 741.4,160.2 734.8,158.3 728.1,156.8 721.5,155.2 714.8,155.1 708.2,153.0 701.5,152.0 694.8,150.5 688.2,148.7 681.5,147.6 674.9,145.8 668.2,143.0 661.6,140.3 654.9,138.8 648.3,137.3 641.6,134.5 635.0,131.5 628.3,128.9 621.7,125.3 615.0,119.6" fill="#6f42c1" fill-opacity="0.28"/><polyline points="615.0,119.6 621.7,121.5 628.3,123.8 635.0,125.5 641.6,126.5 648.3,129.8 654.9,131.0 661.6,133.1 668.2,134.4 674.9,136.3 681.5,138.3 688.2,139.8 694.8,141.8 701.5,143.8 708.2,145.2 714.8,146.2 721.5,148.5 728.1,149.7 734.8,151.1 741.4,152.6 748.1,153.8 754.7,154.3 761.4,155.5 768.0,157.2 774.7,158.6 781.3,159.4 788.0,160.6" fill="none" stroke="#6f42c1" stroke-width="2.2"/><text x="786.0" y="155.6" text-anchor="end" font-size="10.5" font-weight="700" fill="#6f42c1">$50.6</text><text x="615.0" y="190" font-size="9.5" fill="#52656b">0w</text><text x="788.0" y="190" text-anchor="end" font-size="9.5" fill="#52656b">26w</text><text x="18" y="220" font-size="12.5" font-weight="700" fill="#1a262b">B. Terminal Distribution vs Assumed-Volatility No-View Benchmark</text><line x1="36.0" y1="392.0" x2="415.0" y2="392.0" stroke="#9aadaa"/><rect x="36.0" y="373.2" width="11.2" height="18.8" fill="#6f42c1" fill-opacity="0.78"/><rect x="47.8" y="390.6" width="11.2" height="1.4" fill="#b33d35" fill-opacity="0.78"/><rect x="47.8" y="370.3" width="11.2" height="20.2" fill="#6f42c1" fill-opacity="0.78"/><rect x="59.7" y="382.6" width="11.2" height="9.4" fill="#b33d35" fill-opacity="0.78"/><rect x="59.7" y="358.4" width="11.2" height="24.2" fill="#6f42c1" fill-opacity="0.78"/><rect x="71.5" y="369.2" width="11.2" height="22.8" fill="#b33d35" fill-opacity="0.78"/><rect x="71.5" y="350.5" width="11.2" height="18.8" fill="#6f42c1" fill-opacity="0.78"/><rect x="83.4" y="390.2" width="11.2" height="1.8" fill="#c97a16" fill-opacity="0.78"/><rect x="83.4" y="341.4" width="11.2" height="48.8" fill="#b33d35" fill-opacity="0.78"/><rect x="83.4" y="326.3" width="11.2" height="15.2" fill="#6f42c1" fill-opacity="0.78"/><rect x="95.2" y="381.5" width="11.2" height="10.5" fill="#c97a16" fill-opacity="0.78"/><rect x="95.2" y="325.9" width="11.2" height="55.6" fill="#b33d35" fill-opacity="0.78"/><rect x="95.2" y="319.4" width="11.2" height="6.5" fill="#6f42c1" fill-opacity="0.78"/><rect x="107.1" y="363.5" width="11.2" height="28.5" fill="#c97a16" fill-opacity="0.78"/><rect x="107.1" y="304.6" width="11.2" height="58.9" fill="#b33d35" fill-opacity="0.78"/><rect x="107.1" y="299.9" width="11.2" height="4.7" fill="#6f42c1" fill-opacity="0.78"/><rect x="118.9" y="327.4" width="11.2" height="64.6" fill="#c97a16" fill-opacity="0.78"/><rect x="118.9" y="327.0" width="11.2" height="0.4" fill="#1b6e60" fill-opacity="0.78"/><rect x="118.9" y="281.5" width="11.2" height="45.5" fill="#b33d35" fill-opacity="0.78"/><rect x="118.9" y="277.9" width="11.2" height="3.6" fill="#6f42c1" fill-opacity="0.78"/><rect x="130.8" y="296.7" width="11.2" height="95.3" fill="#c97a16" fill-opacity="0.78"/><rect x="130.8" y="293.1" width="11.2" height="3.6" fill="#1b6e60" fill-opacity="0.78"/><rect x="130.8" y="259.8" width="11.2" height="33.2" fill="#b33d35" fill-opacity="0.78"/><rect x="130.8" y="258.4" width="11.2" height="1.4" fill="#6f42c1" fill-opacity="0.78"/><rect x="142.6" y="283.3" width="11.2" height="108.7" fill="#c97a16" fill-opacity="0.78"/><rect x="142.6" y="273.2" width="11.2" height="10.1" fill="#1b6e60" fill-opacity="0.78"/><rect x="142.6" y="256.6" width="11.2" height="16.6" fill="#b33d35" fill-opacity="0.78"/><rect x="142.6" y="255.9" width="11.2" height="0.7" fill="#6f42c1" fill-opacity="0.78"/><rect x="154.4" y="280.1" width="11.2" height="111.9" fill="#c97a16" fill-opacity="0.78"/><rect x="154.4" y="251.5" width="11.2" height="28.5" fill="#1b6e60" fill-opacity="0.78"/><rect x="154.4" y="236.7" width="11.2" height="14.8" fill="#b33d35" fill-opacity="0.78"/><rect x="154.4" y="236.0" width="11.2" height="0.7" fill="#6f42c1" fill-opacity="0.78"/><rect x="166.3" y="299.6" width="11.2" height="92.4" fill="#c97a16" fill-opacity="0.78"/><rect x="166.3" y="261.3" width="11.2" height="38.3" fill="#1b6e60" fill-opacity="0.78"/><rect x="166.3" y="253.7" width="11.2" height="7.6" fill="#b33d35" fill-opacity="0.78"/><rect x="166.3" y="253.0" width="11.2" height="0.7" fill="#6f42c1" fill-opacity="0.78"/><rect x="178.1" y="332.1" width="11.2" height="59.9" fill="#c97a16" fill-opacity="0.78"/><rect x="178.1" y="288.4" width="11.2" height="43.7" fill="#1b6e60" fill-opacity="0.78"/><rect x="178.1" y="285.8" width="11.2" height="2.5" fill="#b33d35" fill-opacity="0.78"/><rect x="190.0" y="354.4" width="11.2" height="37.6" fill="#c97a16" fill-opacity="0.78"/><rect x="190.0" y="297.4" width="11.2" height="57.1" fill="#1b6e60" fill-opacity="0.78"/><rect x="201.8" y="371.8" width="11.2" height="20.2" fill="#c97a16" fill-opacity="0.78"/><rect x="201.8" y="324.5" width="11.2" height="47.3" fill="#1b6e60" fill-opacity="0.78"/><rect x="213.7" y="383.3" width="11.2" height="8.7" fill="#c97a16" fill-opacity="0.78"/><rect x="213.7" y="343.6" width="11.2" height="39.7" fill="#1b6e60" fill-opacity="0.78"/><rect x="213.7" y="343.2" width="11.2" height="0.4" fill="#b33d35" fill-opacity="0.78"/><rect x="225.5" y="387.7" width="11.2" height="4.3" fill="#c97a16" fill-opacity="0.78"/><rect x="225.5" y="352.3" width="11.2" height="35.4" fill="#1b6e60" fill-opacity="0.78"/><rect x="225.5" y="351.9" width="11.2" height="0.4" fill="#b33d35" fill-opacity="0.78"/><rect x="237.3" y="389.1" width="11.2" height="2.9" fill="#c97a16" fill-opacity="0.78"/><rect x="237.3" y="370.3" width="11.2" height="18.8" fill="#1b6e60" fill-opacity="0.78"/><rect x="249.2" y="390.6" width="11.2" height="1.4" fill="#c97a16" fill-opacity="0.78"/><rect x="249.2" y="374.7" width="11.2" height="15.9" fill="#1b6e60" fill-opacity="0.78"/><rect x="261.0" y="391.3" width="11.2" height="0.7" fill="#c97a16" fill-opacity="0.78"/><rect x="261.0" y="380.1" width="11.2" height="11.2" fill="#1b6e60" fill-opacity="0.78"/><rect x="272.9" y="391.6" width="11.2" height="0.4" fill="#c97a16" fill-opacity="0.78"/><rect x="272.9" y="387.3" width="11.2" height="4.3" fill="#1b6e60" fill-opacity="0.78"/><rect x="284.7" y="388.0" width="11.2" height="4.0" fill="#1b6e60" fill-opacity="0.78"/><rect x="296.6" y="390.2" width="11.2" height="1.8" fill="#1b6e60" fill-opacity="0.78"/><rect x="308.4" y="391.3" width="11.2" height="0.7" fill="#1b6e60" fill-opacity="0.78"/><rect x="320.2" y="391.6" width="11.2" height="0.4" fill="#1b6e60" fill-opacity="0.78"/><polyline points="41.9,367.4 53.8,355.9 65.6,338.6 77.5,314.7 89.3,300.3 101.1,290.2 113.0,274.6 124.8,290.5 136.7,291.2 148.5,288.0 160.4,299.2 172.2,306.1 184.0,322.7 195.9,336.0 207.7,342.9 219.6,346.5 231.4,354.4 243.3,366.7 255.1,363.8 267.0,371.1 278.8,371.4 290.6,376.1 302.5,379.7 314.3,378.3 326.2,385.5 338.0,383.7 349.9,384.1 361.7,385.9 373.5,387.3 385.4,386.9 397.2,388.0 409.1,371.8" fill="none" stroke="#1a262b" stroke-width="2" stroke-dasharray="4 2"/><line x1="159.3" y1="236.0" x2="159.3" y2="392.0" stroke="#1a262b" stroke-width="1.3" stroke-dasharray="2 2"/><text x="163.3" y="248.0" font-size="10" font-weight="700" fill="#1a262b">Spot Index 100.0</text><text x="36.0" y="407.0" font-size="10" fill="#52656b">$32.9</text><text x="225.5" y="407.0" text-anchor="middle" font-size="10" fill="#52656b">Dashed = Assumed-Volatility No-View Benchmark (58% vol)</text><text x="415.0" y="407.0" text-anchor="end" font-size="10" fill="#52656b">$239.0</text><text x="442" y="220" font-size="12.5" font-weight="700" fill="#1a262b">C. Common-Horizon Probability Sensitivity (±10pp)</text><line x1="631.4" y1="234" x2="631.4" y2="392" stroke="#5a717c" stroke-width="1.2"/><line x1="724.9" y1="234" x2="724.9" y2="392" stroke="#1a262b" stroke-width="1.2" stroke-dasharray="3 3"/><text x="444" y="252.0" font-size="10.5" font-weight="600" fill="#1a262b">Base (45%) · no BE</text><line x1="618.9" y1="265.0" x2="643.8" y2="265.0" stroke="#c97a16" stroke-width="7" stroke-opacity="0.38" stroke-linecap="round"/><circle cx="643.8" cy="265.0" r="4.5" fill="#c97a16"/><text x="444" y="286.0" font-size="10.5" font-weight="600" fill="#1a262b">Bull (25%) · BE 34%</text><line x1="529.7" y1="299.0" x2="733.0" y2="299.0" stroke="#1b6e60" stroke-width="7" stroke-opacity="0.38" stroke-linecap="round"/><circle cx="733.0" cy="299.0" r="4.5" fill="#1b6e60"/><text x="444" y="320.0" font-size="10.5" font-weight="600" fill="#1a262b">Bear (22%) · BE 9%</text><line x1="705.2" y1="333.0" x2="557.5" y2="333.0" stroke="#b33d35" stroke-width="7" stroke-opacity="0.38" stroke-linecap="round"/><circle cx="557.5" cy="333.0" r="4.5" fill="#b33d35"/><text x="444" y="354.0" font-size="10.5" font-weight="600" fill="#1a262b">Tail (8%) · BE 1%</text><line x1="734.2" y1="367.0" x2="502.8" y2="367.0" stroke="#6f42c1" stroke-width="7" stroke-opacity="0.38" stroke-linecap="round"/><circle cx="502.8" cy="367.0" r="4.5" fill="#6f42c1"/><text x="445.0" y="407" font-size="10" fill="#52656b">Dot = +10pp · Solid = Sim Mean ($96.53) · Dotted = Spot (Index 100.0)</text></g></svg>
+            <figcaption>Top: per-scenario simulated price fans (median, 50% and 90% bands). Bottom left: combined terminal distribution against assumed-volatility no-view benchmark (58% assumed volatility — not market-implied option quotes unless explicitly quoted). Bottom right: common-horizon probability sensitivity (±10pp and break-even).</figcaption>
+          </figure>
+          <h3>Discrete Daily-Sampled Level Touch Odds vs Assumed-Volatility No-View Benchmark</h3>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Level</th><th>Threshold</th><th class="num">Touch (View)</th><th class="num">Touch (No View)</th><th class="num">Ends Beyond</th><th>Rationale</th></tr></thead>
+            <tbody><tr><td><strong>Upper Stress Band (+25%)</strong></td><td>above $125.00</td><td class='num'>46%</td><td class='num'>48%</td><td class='num'>14%</td><td style='font-size:13px;color:var(--muted)'>Illustrative upside stress index (125 vs base 100 — not a fair-value target)</td></tr><tr><td><strong>Illustrative Base Index</strong></td><td>above Index 100.0</td><td class='num'>100%</td><td class='num'>100%</td><td class='num'>45%</td><td style='font-size:13px;color:var(--muted)'>Normalized starting index (100.0); third-party quotes withheld pending redistribution rights</td></tr><tr><td><strong>Lower Stress Band (-20%)</strong></td><td>below $80.00</td><td class='num'>58%</td><td class='num'>62%</td><td class='num'>27%</td><td style='font-size:13px;color:var(--muted)'>Illustrative drawdown stress index (80 vs base 100 — not an actionable entry target)</td></tr><tr><td><strong>Deep Drawdown (-40%)</strong></td><td>below $60.00</td><td class='num'>17%</td><td class='num'>25%</td><td class='num'>9%</td><td style='font-size:13px;color:var(--muted)'>Tail refinancing-stress marker on Base Index 100</td></tr></tbody>
+          </table></div>
+          <p style="font-size:13px;color:var(--muted)">Level touch odds use daily discrete sampling (5 steps/week), a lower bound on continuous barrier touch.</p>
+          <figure class="controls" id="prob-sensitivity-lab">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+              <h3 style="margin:0">Interactive Scenario Probability &amp; Valuation Shift Explorer</h3>
+              <button type="button" id="sp-reset" style="font-size:12.5px;padding:4px 10px;border-radius:6px;border:1px solid var(--border);background:var(--bg);cursor:pointer;font-weight:600">Reset Default Weights</button>
+            </div>
+            <p style="font-size:13.5px;color:var(--muted);margin-top:6px"><strong>Approximation note:</strong> moving these sliders reweights the saved scenario averages and shifts targets proportionally; it does not rerun full simulated price paths. Scenario probabilities are normalized to 100% and cannot all be set to 0%. Static values remain printed cleanly in PDF exports.</p>
+            <div id="sp-warn" role="alert" style="display:none;margin:8px 0;padding:8px 12px;border-radius:6px;background:var(--red-bg);border:1px solid #dfb0ac;color:var(--red);font-size:13px;font-weight:600"></div>
+            <label for="sp-base">Base: Sequential Financing (cond. mean $99.07) <output id="spo-base">45%</output></label><input class="sp-slider" id="sp-base" data-sid="base" type="range" min="0" max="80" step="1" value="45"><label for="sp-bull">Bull: Utilization &amp; Re-rating (cond. mean $124.80) <output id="spo-bull">25%</output></label><input class="sp-slider" id="sp-bull" data-sid="bull" type="range" min="0" max="80" step="1" value="25"><label for="sp-bear">Bear: Refinancing &amp; Dilution Drag (cond. mean $75.15) <output id="spo-bear">22%</output></label><input class="sp-slider" id="sp-bear" data-sid="bear" type="range" min="0" max="80" step="1" value="22"><label for="sp-tail">Tail: Credit Freeze &amp; Idle Capacity (cond. mean $52.67) <output id="spo-tail">8%</output></label><input class="sp-slider" id="sp-tail" data-sid="tail" type="range" min="0" max="80" step="1" value="8">
+            <label for="sp-mult">Valuation / Target Multiplier Shift <output id="spo-mult">0%</output></label>
+            <input id="sp-mult" type="range" min="-20" max="20" step="1" value="0">
+            <div class="two-col" style="margin-top:14px">
+              <div class="box"><div style="font-size:13px;color:var(--muted)">Reweighted Common-Horizon Expected Index (CRWV)</div><div class="big" id="sp-ev">$96.53</div></div>
+              <div class="box"><div style="font-size:13px;color:var(--muted)">Implied Return vs Base Index (100.0)</div><div class="big" id="sp-ret">-3.47%</div></div>
+            </div>
+          </figure>
+        </section>
+  
+        <section id="instruments">
+          <h2>6C. Instrument-Specific Payoff, Valuation &amp; Risk Comparison</h2>
+          <p>Different vehicles express the same underlying thesis with radically different loss bounds and carry costs. Theoretical maximum loss is always stated explicitly beside simulated worst-5% CVaR (which is a sample tail average, never a maximum loss). No naked short options are recommended by default; short equity explicitly deducts estimated borrow cost and flags unlimited upside risk.</p>
+          <figure>
+            <svg viewBox="0 0 800 342" role="img" aria-label="Instrument payoff comparison across scenarios" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="342" rx="8" fill="#ffffff"/><g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif"><text x="16" y="22" font-size="12.5" font-weight="700" fill="#1a262b">Instrument-Specific Simulated Mean P&amp;L by Scenario (USD per Spec Unit, Net of Explicit Costs)</text><line x1="460.0" y1="34" x2="460.0" y2="332" stroke="#9aadaa" stroke-dasharray="3 3"/><text x="16" y="56" font-size="11.5" font-weight="700" fill="#1a262b">Long CRWV Equity (100 index units, unhedged)</text><text x="16" y="73" font-size="10" fill="#52656b">Max loss: $10,005 (defined risk)</text><text x="16" y="88" font-size="10" fill="#52656b">P(loss) 55% · Worst-5% CVaR: $-5,681</text><rect x="442.2" y="44" width="17.8" height="16" rx="3" fill="#b33d35"/><text x="437.2" y="56" text-anchor="end" font-size="10.5" font-weight="700" fill="#b33d35">Wtd $-352</text><rect x="460.0" y="64" width="125.4" height="11" rx="2" fill="#245473" fill-opacity="0.72"/><text x="590.4" y="73" text-anchor="start" font-size="9.5" fill="#4b5d67">Bull $+2,475</text><rect x="333.9" y="80" width="126.1" height="11" rx="2" fill="#c97a16" fill-opacity="0.72"/><text x="328.9" y="89" text-anchor="end" font-size="9.5" fill="#4b5d67">Bear $-2,490</text><text x="16" y="130" font-size="11.5" font-weight="700" fill="#1a262b">CRWV Bull Call Spread (95/125, 26w, defined risk</text><text x="16" y="147" font-size="10" fill="#52656b">Max loss: $1,019 (defined risk)</text><text x="16" y="162" font-size="10" fill="#52656b">P(loss) 63% · Worst-5% CVaR: $-1,019</text><rect x="455.7" y="118" width="4.3" height="16" rx="3" fill="#b33d35"/><text x="450.7" y="130" text-anchor="end" font-size="10.5" font-weight="700" fill="#b33d35">Wtd $-86</text><rect x="460.0" y="138" width="64.1" height="11" rx="2" fill="#245473" fill-opacity="0.72"/><text x="529.1" y="147" text-anchor="start" font-size="9.5" fill="#4b5d67">Bull $+1,266</text><rect x="412.2" y="154" width="47.8" height="11" rx="2" fill="#c97a16" fill-opacity="0.72"/><text x="407.2" y="163" text-anchor="end" font-size="9.5" fill="#4b5d67">Bear $-943</text><text x="16" y="204" font-size="11.5" font-weight="700" fill="#1a262b">CRWV Bear Put Spread (95/70, 26w, defined risk)</text><text x="16" y="221" font-size="10" fill="#52656b">Max loss: $997 (defined risk)</text><text x="16" y="236" font-size="10" fill="#52656b">P(loss) 68% · Worst-5% CVaR: $-997</text><rect x="447.8" y="192" width="12.2" height="16" rx="3" fill="#b33d35"/><text x="442.8" y="204" text-anchor="end" font-size="10.5" font-weight="700" fill="#b33d35">Wtd $-242</text><rect x="410.0" y="212" width="50.0" height="11" rx="2" fill="#245473" fill-opacity="0.72"/><text x="405.0" y="221" text-anchor="end" font-size="9.5" fill="#4b5d67">Bull $-988</text><rect x="460.0" y="228" width="37.6" height="11" rx="2" fill="#c97a16" fill-opacity="0.72"/><text x="502.6" y="237" text-anchor="start" font-size="9.5" fill="#4b5d67">Bear $+743</text><text x="16" y="278" font-size="11.5" font-weight="700" fill="#1a262b">Short NBIS Equity (100 index units, 6% est. borr</text><text x="16" y="295" font-size="10" fill="#52656b">Max loss: Unlimited (uncovered upside risk)</text><text x="16" y="310" font-size="10" fill="#52656b">P(loss) 49% · Worst-5% CVaR: $-5,513</text><rect x="460.0" y="266" width="2.5" height="16" rx="3" fill="#1b6e60"/><text x="467.5" y="278" text-anchor="start" font-size="10.5" font-weight="700" fill="#1b6e60">Wtd $+49</text><rect x="318.4" y="286" width="141.6" height="11" rx="2" fill="#245473" fill-opacity="0.72"/><text x="313.4" y="295" text-anchor="end" font-size="9.5" fill="#4b5d67">Bull $-2,796</text><rect x="460.0" y="302" width="109.0" height="11" rx="2" fill="#c97a16" fill-opacity="0.72"/><text x="574.0" y="311" text-anchor="start" font-size="9.5" fill="#4b5d67">Bear $+2,151</text></g></svg>
+            <figcaption>Simulated mean P&amp;L across scenarios per spec unit (net of explicit commissions/slippage and borrow cost). Illustrative structures only — not personalized sizing or trade orders.</figcaption>
+          </figure>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Vehicle / Structure</th><th class="num">Net Premium</th><th class="num">Explicit Costs</th><th>Theoretical Max Loss</th><th class="num">Sim Mean</th><th class="num">P(Loss)</th><th class="num">Worst-5% CVaR (Not Max)</th></tr></thead>
+            <tbody><tr><td><strong>Long CRWV Equity (100 index units, unhedged)</strong><div style='font-size:12px;color:var(--muted)'>Quoted / outright entry</div></td><td class='num'>$0</td><td class='num'>$5</td><td><strong>$10,005 (defined risk)</strong></td><td class='num'><strong>-$352</strong></td><td class='num'>55%</td><td class='num'>-$5,681</td></tr><tr><td><strong>CRWV Bull Call Spread (95/125, 26w, defined risk)</strong><div style='font-size:12px;color:var(--muted)'>Black-76 zero-rate approximation (quoted premiums preferred)</div></td><td class='num'>$1,009</td><td class='num'>$10</td><td><strong>$1,019 (defined risk)</strong></td><td class='num'><strong>-$86</strong></td><td class='num'>63%</td><td class='num'>-$1,019</td></tr><tr><td><strong>CRWV Bear Put Spread (95/70, 26w, defined risk)</strong><div style='font-size:12px;color:var(--muted)'>Black-76 zero-rate approximation (quoted premiums preferred)</div></td><td class='num'>$987</td><td class='num'>$10</td><td><strong>$997 (defined risk)</strong></td><td class='num'><strong>-$242</strong></td><td class='num'>68%</td><td class='num'>-$997</td></tr><tr><td><strong>Short NBIS Equity (100 index units, 6% est. borrow — unlimited upside risk)</strong><div style='font-size:12px;color:var(--muted)'>Quoted / outright entry</div></td><td class='num'>$0</td><td class='num'>$308</td><td><strong>Unlimited (uncovered upside risk)</strong></td><td class='num'><strong>+$49</strong></td><td class='num'>49%</td><td class='num'>-$5,513</td></tr></tbody>
+          </table></div>
+        </section>
+  
+        <section id="signals">
+          <h2>6D. Rule-Based Directional Signals (Separated from Volatility &amp; Quality)</h2>
+          <p>Each directional indicator is scored strictly against pre-defined numeric rules, while volatility and data-quality indicators sit in separate panels so elevated implied volatility can never masquerade as a directional buy or sell signal. Missing or stale metrics are excluded rather than silently counted as neutral.</p>
+          <figure>
+            <svg viewBox="0 0 800 340" role="img" aria-label="Separated rule-based directional, volatility, and quality signal scoreboard" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="340" rx="8" fill="#ffffff"/><g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif"><text x="16" y="24" font-size="13" font-weight="700" fill="#1a262b">Rule-Based Signal Scoreboard (Directional Strictly Separated from Volatility &amp; Quality)</text><text x="16" y="42" font-size="10.5" fill="#52656b">Missing or stale indicators are explicitly excluded — never scored as 0 (neutral). Signals never auto-trigger trades.</text><rect x="16" y="50" width="768" height="22" rx="4" fill="#f2f5f4"/><text x="24" y="65" font-size="10.5" font-weight="700" fill="#394d54">A. DIRECTIONAL SIGNALS (3 active · Total +1 · Mixed / range-bound directional signals)</text><line x1="16" y1="98" x2="784" y2="98" stroke="#e8eeec"/><text x="24" y="88" font-size="11.5" font-weight="600" fill="#1a262b">CRWV Margin of Safety vs Base FV</text><text x="415" y="88" text-anchor="end" font-size="11" fill="#1a262b">MISSING</text><text x="432" y="88" font-size="10" fill="#52656b">2026-12-14 · Valuation blocked (uncerti</text><rect x="706" y="75" width="72" height="19" rx="9" fill="#fdf5e6" stroke="#c97a16"/><text x="742" y="88" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8b5a14">MISSING</text><line x1="16" y1="128" x2="784" y2="128" stroke="#e8eeec"/><text x="24" y="118" font-size="11.5" font-weight="600" fill="#1a262b">CRWV 9M Capex / Revenue Intensity</text><text x="415" y="118" text-anchor="end" font-size="11" fill="#1a262b">2.83 x</text><text x="432" y="118" font-size="10" fill="#52656b">2026-09-30 · CRWV_10Q</text><rect x="706" y="105" width="72" height="19" rx="9" fill="#eef5fa" stroke="#5a717c"/><text x="742" y="118" text-anchor="middle" font-size="10.5" font-weight="700" fill="#394d54">0</text><line x1="16" y1="158" x2="784" y2="158" stroke="#e8eeec"/><text x="24" y="148" font-size="11.5" font-weight="600" fill="#1a262b">CRWV 9M CFO ex-Deferred Rev (Sensitivity)</text><text x="415" y="148" text-anchor="end" font-size="11" fill="#1a262b">2146 $M</text><text x="432" y="148" font-size="10" fill="#52656b">2026-09-30 · CRWV_10Q</text><rect x="706" y="135" width="72" height="19" rx="9" fill="#edf6f3" stroke="#1b6e60"/><text x="742" y="148" text-anchor="middle" font-size="10.5" font-weight="700" fill="#145449">+1</text><line x1="16" y1="188" x2="784" y2="188" stroke="#e8eeec"/><text x="24" y="178" font-size="11.5" font-weight="600" fill="#1a262b">CRWV Pro Forma Liquidity / 2027 Principal</text><text x="415" y="178" text-anchor="end" font-size="11" fill="#1a262b">1.166 x</text><text x="432" y="178" font-size="10" fill="#52656b">2026-09-30 · Primary filing + financing</text><rect x="706" y="165" width="72" height="19" rx="9" fill="#eef5fa" stroke="#5a717c"/><text x="742" y="178" text-anchor="middle" font-size="10.5" font-weight="700" fill="#394d54">0</text><rect x="16" y="202" width="768" height="22" rx="4" fill="#eef5fa"/><text x="24" y="217" font-size="10.5" font-weight="700" fill="#245473">B. VOLATILITY &amp; QUALITY SIGNALS (Non-Directional — Excluded from Directional Score)</text><line x1="16" y1="250" x2="784" y2="250" stroke="#e8eeec"/><text x="24" y="240" font-size="11.5" font-weight="600" fill="#1a262b">[VOLATILITY] CRWV Assumed Volatility Input (Not Mar</text><text x="415" y="240" text-anchor="end" font-size="11" fill="#1a262b">58.0 %</text><text x="432" y="240" font-size="10" fill="#4b5d67">Elevated vol (favors defined-risk spreads / premium se</text><line x1="16" y1="280" x2="784" y2="280" stroke="#e8eeec"/><text x="24" y="270" font-size="11.5" font-weight="600" fill="#1a262b">[QUALITY] CRWV Diluted Share Certification</text><text x="415" y="270" text-anchor="end" font-size="11" fill="#1a262b">Uncertified (blocks ac</text><text x="432" y="270" font-size="10" fill="#4b5d67">Uncertified (blocks actionable sizing)</text></g></svg>
+            <figcaption>Rule-based signal scoreboard generated deterministically from verified inputs. Directional score informs research context and never triggers automatic trades.</figcaption>
+          </figure>
+        </section>
+
+  <section id="economics">
+    <h2>7. What Makes a GPU Cluster Profitable? (Conceptual Illustration)</h2>
+    <p>At the unit level, compute profitability hinges on three physical and commercial levers: paid utilization, realized hourly customer price, and true economic useful life before newer silicon forces discounting. Extending accounting depreciation schedules reduces reported expense without extending physical competitiveness.</p>
+    <figure class="controls">
+      <h3 style="margin-top:0">Interactive Unit-Economics Explorer (Conceptual Teaching Model)</h3>
+      <p style="font-size:13.5px;color:var(--muted);margin-top:0"><strong>Illustrative assumptions only — not disclosed issuer costs:</strong> $40,000 installed GPU-equivalent cost, $3,000 annual fixed power/hosting overhead, $0.40 variable cost per paid hour, excluding corporate overhead, debt interest, and taxes.</p>
+      <label for="util">Paid utilization <output id="uout">75%</output></label>
+      <input id="util" type="range" min="25" max="100" value="75" step="1">
+      <label for="rate">Customer price per hour <output id="rout">$2.50</output></label>
+      <input id="rate" type="range" min="0.5" max="5.0" value="2.5" step="0.1">
+      <label for="life">Economic useful life <output id="lout">4 years</output></label>
+      <input id="life" type="range" min="2" max="7" value="4" step="1">
+      <div class="two-col" style="margin-top:16px">
+        <div class="box"><div style="font-size:13px;color:var(--muted)">Annual Operating Profit (pre-debt &amp; tax)</div><div class="big" id="profit">$797</div></div>
+        <div class="box"><div style="font-size:13px;color:var(--muted)">Break-Even Paid Utilization</div><div class="big" id="breakeven">71%</div></div>
+      </div>
+      <p id="meaning" style="font-size:14px;color:var(--muted);margin-top:10px"></p>
+      <div class="math">Annual profit = 8,760 × paid utilization × (hourly price − $0.40) − $3,000 − ($40,000 ÷ useful life)</div>
+    </figure>
+  </section>
+
+  <section id="risks">
+    <h2>8. Short-Term vs Long-Term Risks — and the One Decision Variable</h2>
+    <p>Short-term and long-term risks break in different ways: path risk comes from financing calendars and market liquidity, while level risk comes from hardware obsolescence and cumulative equity dilution.</p>
+    <div class="two-col">
+      <div class="box">
+        <h3 style="margin-top:0;color:var(--amber)">Short-Term Risks (Path)</h3>
+        <ul><li>Financing calendar &amp; issuance overhang: near-term equity, warrant, or asset-backed debt announcements can swing share prices sharply independent of quarterly operations.</li><li>Price-discovery noise: short trading windows (such as the recent to latest window) frequently reflect positioning rather than durable fundamental shifts.</li><li>Credit &amp; rate sensitivity: higher long-end yields or wider high-yield credit spreads immediately reprice capital-intensive infrastructure multiples.</li></ul>
+      </div>
+      <div class="box">
+        <h3 style="margin-top:0;color:var(--red)">Long-Term Risks (Level)</h3>
+        <ul><li>Economic hardware life vs accounting depreciation: extending GPU useful lives from 4 to 5 years lowers reported depreciation but cannot stop faster silicon generations from eroding pricing power.</li><li>Customer &amp; contract concentration: concentrated hyperscaler demand can tighten pricing at renewal once supply catches up.</li><li>Cumulative dilution &amp; lease commitments: multi-year uncommenced leases and layered capital raises can leave shareholders with a shrinking claim even on a growing revenue base.</li></ul>
+      </div>
+    </div>
+    <div class="takeaway">
+      <strong>The One Decision Variable:</strong> Certified post-financing diluted share counts paired with confirmed 2027 capital funding. Until primary filings certify both the denominator (true fully diluted shares) and the funding bridge (how much capex is covered without dilutive equity), no price level—higher or lower—establishes a reliable margin of safety.
+    </div>
+  </section>
+
+  
+  <section id="disclosure">
+    <h2>9. Investment Research, Data Provenance &amp; Risk Disclosure</h2>
+    <div class="box" style="font-size:14px;color:var(--muted);line-height:1.65">
+      <p style="margin-top:0"><strong>Informational &amp; Educational Purpose Only:</strong> Vaultline Investment Research publishes independent financial analysis for educational and research purposes only. Nothing on this website or in downloadable PDF reports constitutes personalized investment advice, a solicitation, or a recommendation to buy, sell, or hold any security, option, or financial instrument.</p>
+      <p><strong>Observation Dates &amp; Data Provenance:</strong> Issuer financial metrics are drawn strictly from public U.S. SEC EDGAR filings for periods ended September 30, 2026, supplemented by Form 8-K financing disclosures through December 14, 2026. Third-party equity and ETF market quotes are excluded where public redistribution rights are not held. All Monte Carlo simulations, unit-economics explorations, scenario probabilities, volatility inputs, and Index = 100 stress bands are <em>illustrative analytical assumptions</em>, not verified forecasts or market-implied quotes.</p>
+      <p style="margin-bottom:0"><strong>No Personal Portfolio Data &amp; No Trade Execution:</strong> This public edition excludes all personal holdings, portfolio weights, cost bases, private investment criteria, and internal operational tools. Unresolved dilution and valuation gates are explicitly maintained as <em>Provisional / Wait</em>. Investing in equities and derivatives involves substantial risk of loss.</p>
+    </div>
+  </section>
+
+  <footer class="edition-foot">
+    <div>Vaultline Investment Research · Evidence-backed analysis · No trade execution</div>
+    <div><a href="./references.html">Consolidated References</a> · <a href="./research_edition.pdf">Static PDF</a></div>
+  </footer>
+</main>
+
+<script>
+(function(){
+  const u=document.getElementById("util"), r=document.getElementById("rate"), l=document.getElementById("life");
+  if (!u || !r || !l) return;
+  const fmt=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
+  function upd(){
+    const U=+u.value/100, R=+r.value, L=+l.value;
+    const P=8760*U*(R-0.4)-3000-40000/L;
+    const B=(3000+40000/L)/(8760*(R-0.4));
+    document.getElementById("uout").textContent=u.value+"%";
+    document.getElementById("rout").textContent="$"+R.toFixed(2);
+    document.getElementById("lout").textContent=L+" years";
+    const pe=document.getElementById("profit");
+    pe.textContent=fmt.format(P);
+    pe.className="big "+(P<0?"neg":"pos");
+    document.getElementById("breakeven").textContent=(B*100).toFixed(0)+"%";
+    document.getElementById("meaning").textContent=B>1
+      ? "Even 100% paid utilization would not cover cash operating costs and capital recovery under these assumptions."
+      : (P>=0 ? "Under these illustrative assumptions, the machine covers cash operating costs and annual capital consumption."
+              : "Under these illustrative assumptions, the machine falls short of covering cash operating costs and capital consumption.");
+  }
+  [u,r,l].forEach(el=>el.addEventListener("input",upd));
+  upd();
+})();
+
+(function(){
+  const cfg = {"primary": "CRWV", "spot": 100.0, "scenarios": [{"id": "base", "name": "Base: Sequential Financing", "prob": 45, "mean": 99.0722}, {"id": "bull", "name": "Bull: Utilization & Re-rating", "prob": 25, "mean": 124.8009}, {"id": "bear", "name": "Bear: Refinancing & Dilution Drag", "prob": 22, "mean": 75.1508}, {"id": "tail", "name": "Tail: Credit Freeze & Idle Capacity", "prob": 8, "mean": 52.6715}]};
+  const sliders = Array.from(document.querySelectorAll(".sp-slider"));
+  const multEl = document.getElementById("sp-mult");
+  const warnEl = document.getElementById("sp-warn");
+  const resetBtn = document.getElementById("sp-reset");
+  if (!sliders.length || !multEl) return;
+  const defaultVals = cfg.scenarios.map(s => s.prob);
+  let lastValid = defaultVals.slice();
+
+  function showWarn(msg){
+    if (!warnEl) return;
+    if (msg) { warnEl.textContent = msg; warnEl.style.display = "block"; }
+    else { warnEl.textContent = ""; warnEl.style.display = "none"; }
+  }
+
+  function recalc(clearWarn){
+    let rawSum = sliders.reduce((a, el) => a + (+el.value), 0);
+    if (rawSum <= 0) {
+      // MTK-A06: reject invalid all-zero probability state; restore last valid non-zero weights
+      const restore = lastValid.reduce((a, b) => a + b, 0) > 0 ? lastValid : defaultVals;
+      sliders.forEach((el, idx) => { el.value = String(restore[idx]); });
+      rawSum = sliders.reduce((a, el) => a + (+el.value), 0);
+      showWarn("Scenario weights cannot all be 0%. Restored valid non-zero weights so probabilities sum to 100%.");
+    } else {
+      lastValid = sliders.map(el => +el.value);
+      if (clearWarn) showWarn("");
+    }
+    const shift = 1 + (+multEl.value) / 100;
+    document.getElementById("spo-mult").textContent = (+multEl.value >= 0 ? "+" : "") + multEl.value + "%";
+    let ev = 0;
+    sliders.forEach((el, idx) => {
+      const w = (+el.value) / rawSum;
+      const out = document.getElementById("spo-" + el.dataset.sid);
+      if (out) out.textContent = (w * 100).toFixed(0) + "%";
+      ev += w * cfg.scenarios[idx].mean * shift;
+    });
+    const ret = (ev / cfg.spot - 1) * 100;
+    const evEl = document.getElementById("sp-ev");
+    const retEl = document.getElementById("sp-ret");
+    if (evEl) evEl.textContent = "Idx " + ev.toFixed(1);
+    if (retEl) {
+      retEl.textContent = (ret >= 0 ? "+" : "") + ret.toFixed(2) + "%";
+      retEl.className = "big " + (ret >= 0 ? "pos" : "neg");
+    }
+  }
+  sliders.forEach(el => el.addEventListener("input", () => recalc(true)));
+  multEl.addEventListener("input", () => recalc(true));
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      sliders.forEach((el, idx) => { el.value = String(defaultVals[idx]); });
+      multEl.value = "0";
+      lastValid = defaultVals.slice();
+      showWarn("");
+      recalc(false);
+    });
+  }
+  recalc(false);
+})();
+</script>
+</body>
+</html>
